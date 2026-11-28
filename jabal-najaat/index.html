@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 28.11.2026 · 11f385d"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 28.11.2026 · 49d60ad"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2881,7 +2881,7 @@ function animalTap(){ const A=S.animal; if(!A||A.done) return; const E=ANIMAL_EV
 /* Frukthagen: høst kort, så frø */
 function harvestCard(i){ const t=S.fruit[i]; if(!t) return; const set=FRUITCARDS[t.type]||FRUITCARDS.daddel; S.cards=S.cards||[]; const seen=new Set(S.cards.filter(c=>c.ty===t.type).map(c=>c.i)); let k=set.l.findIndex((c,j)=>!seen.has(j)); if(k<0) k=Math.floor(Math.random()*set.l.length);
   S.cards.push({ty:t.type,i:k,d:dayStr()}); save(); cardSheet(set.l[k],`${(FRUITNAME[t.type]||'Frukt').toUpperCase()} · ${set.k}`); }
-function seedTap(){ if(!(S.seeds>0)||S.fruit.length>=12) return; S.seeds--; const type=FRUITS[S.fruit.length%FRUITS.length]; S.fruit.push({type,st:1,h:'ok'}); save(); renderSection(); snd.chime([523,659],.05);
+function seedTap(){ if(!(S.seeds>0)||S.fruit.length>=12) return; S.seeds--; const type=FRUITS[S.fruit.length%FRUITS.length]; S.fruit.push({type,st:1,h:'ok'}); taskHit('seed'); save(); renderSection(); snd.chime([523,659],.05);
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">ET FRØ ER SÅDD</p><h3>Et godt ord er som et godt tre</h3><div class="card"><p style="margin:0;font-family:var(--serif);font-size:16.5px;line-height:1.5">«Et godt ord er som et godt tre: røttene står fast, og greinene strekker seg mot himmelen. Det bærer frukt til alle tider med sin Herres tillatelse.»</p><p style="margin:8px 0 0;font-size:12px;color:var(--gold2)">Koranen 14:24–25</p></div><p>Frøet kom fra dagens gode gjerning. Ingen andre vet om den, men nå vokser et ${esc((FRUITNAME[type]||'tre').toLowerCase())} i hagen.</p><button class="btn" id="sdOk">Āmīn</button>`); $('sdOk').onclick=closeSheet; }
 /* Vismannen i bakgrunnen: leser om dagen, sitter ved bålet om kvelden */
 const isEve=()=>{ const h=new Date().getHours(); return h>=18||h<6; };
@@ -3148,7 +3148,7 @@ function pastureRuins(){ const F=S.pfix||{}, wood='#6a4a2a', dk='#3a2a1a';
   return fence(70,600,F.gv)+fence(300,612,F.gh)+trau(F.trau)+skur(F.skur)+PFIX.filter(p=>!F[p[0]]).map(p=>`<rect x="${p[2]-40}" y="${p[3]-44}" width="80" height="60" fill="transparent" style="cursor:pointer" onclick="event.stopPropagation();pfixTap('${p[0]}')"/>`).join('')
    +`<g onclick="event.stopPropagation();cowTap()" style="cursor:pointer">${cowSvg(214,560,.85,1)}<rect x="184" y="530" width="60" height="50" fill="transparent"/></g>`; }
 function pfixTap(id){ if(S.active) return; S.pfix=S.pfix||{}; if(S.pfix[id]) return; const p=PFIX.find(x=>x[0]===id);
-  S.pfix[id]=1; kMark('rydd'); save(); haptic([18,30,18]); snd.chime([523,659,784],.04);
+  S.pfix[id]=1; kMark('rydd'); taskHit('fix'); save(); haptic([18,30,18]); snd.chime([523,659,784],.04);
   { const sv=$('scene').getBoundingClientRect(), k=Math.max(sv.width/390,sv.height/760); fxDust(p[2]*k+(sv.width-390*k)/2,p[3]*k+(sv.height-760*k)/2-20,1); }
   renderSection(); const left=PFIX.filter(x=>!S.pfix[x[0]]).length;
   toast(left?`${p[1].replace('Reparer','').trim().replace(/^./,c=>c.toUpperCase())} er fikset. Litt etter litt.`:'Beitet er klart. Nå kan flokken komme hjem, in shā\' Allāh.',2800); }
