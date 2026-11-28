@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.KAHWA={"name": "light", "who": "Ibrahim", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "resetv": 2, "build": "bygg 28.11.2026 · a63587c"};(function(){var k="rawdah_resetv_light",v="2";if(localStorage.getItem(k)!==v){["rawdah_kahwa_light","kahwa_light_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("kahwa_light_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.KAHWA={"name": "light", "who": "Ibrahim", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "resetv": 2, "build": "bygg 28.11.2026 · 391dd35"};(function(){var k="rawdah_resetv_light",v="2";if(localStorage.getItem(k)!==v){["rawdah_kahwa_light","kahwa_light_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("kahwa_light_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3356,9 +3356,10 @@ let _tourT=0; setInterval(()=>{ if(sheetBusy()&&$('toast').classList.contains('o
 function tourCheck(){ if(S.active||busy||sheetBusy()||(R2&&Date.now()-(window.__evAt||0)<evGap())||document.querySelector('.hdl,#fnScn,#suqScn,#egScn,#ibScn')||!S.introSeen||$('tour')||$('baytScene')||$('sheet').classList.contains('on')||$('toast').classList.contains('on')||TQ.length||$('kpB')||document.querySelector('.coin,.starfly')||SQ.length||$('intro').classList.contains('on')||document.querySelector('.veil,.kbub.thanks,.coin')) { _tourT=0; return; }
   if(!_tourT){ _tourT=Date.now(); return; } if(Date.now()-_tourT<3200) return; _tourT=0;
   if(!S.tour1){ S.tour1=1; save(); return; }
-  if(R2&&S.vs>=1&&!S.starNudge&&S.dayDone===dayStr()&&view==='sec'&&QUADS[curQ].id==='roser'&&document.querySelector('#beacons .bstar')){ S.starNudge=1; save(); window.__evAt=Date.now(); const st='#beacons .bstar';
-    return tourRun([{q:'roser',el:()=>document.querySelector(st),pad:14,round:40,w:1,k:WNU(),t:'Hm?',d:'«Hm? Stjernen lyser fortsatt … Den pleier å slukne når verset er gitt. Prøv å trykke på den igjen, da.»',last:'Ok'}]); }
+  if(R2&&S.vs>=1&&!S.starNudge&&S.dayDone===dayStr()&&view==='sec'&&QUADS[curQ].id==='roser'&&document.querySelector('#beacons .bstar')) return starNudge();
   if(view!=='sec'||R2) return; const id=QUADS[curQ].id; S.qTour=S.qTour||{}; if(QTOUR[id]&&!S.qTour[id]){ S.qTour[id]=1; save(); tourRun(QTOUR[id]()); } }
+function starNudge(){ S.starNudge=1; save(); window.__evAt=Date.now(); const st='#beacons .bstar';
+    return tourRun([{q:'roser',el:()=>document.querySelector(st),pad:14,round:40,w:1,k:WNU(),t:'Hm?',d:'«Hm? Stjernen lyser fortsatt … Den pleier å slukne når verset er gitt. Prøv å trykke på den igjen, da.»',last:'Ok'}]); }
 setInterval(tourCheck,700);
 
 /* ================= VARSLER: én om gangen + Meldinger (🔔) ================= */
@@ -3412,7 +3413,8 @@ function dayCheck(){ if(S.dayDone===dayStr()||!dayAllDone()) return; S.dayDone=d
 function dayDone(manual){ openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">ALT ER GJORT I DAG · MASHALLAH</p><h3>Ta vare på deg selv også</h3>
   <div class="card"><p style="margin:0;font-family:var(--serif);font-size:17px;line-height:1.45">«Kroppen din har en rett over deg.»</p><p style="margin:6px 0 0;font-size:12px;color:var(--muted)">Profeten ﷺ · Bukhari</p></div>
   <p>Hagen er stelt, og dagens vers er ditt. En muslim skal også ta vare på seg selv: drikk vann, be når tiden kommer, sov godt, og bruk tid med menneskene rundt deg.</p>${S.tasks&&S.tasks.deed&&!S.tasks.deed.done?`<div class="card deed"><p style="margin:0;font-size:14px">🤲 Dagens gode gjerning venter fortsatt: <b>${esc(deedOf(S.tasks.deed)[0])}</b></p></div>`:''}
-  <button class="btn" id="ddBye">Lukk appen for i dag</button><button class="btn ghost" id="ddStay">Jeg vil være her litt til</button>`);
+  ${R2&&window.JABAL&&!jt().d0end?`<div class="card mod" style="margin-top:8px">${wiseIcon()}<div style="flex:1"><p style="margin:0">${WN()} har en beskjed til deg i Rosehagen.</p></div></div><button class="btn" id="ddGo">Ta meg til hagen</button>`:`<button class="btn" id="ddBye">Lukk appen for i dag</button><button class="btn ghost" id="ddStay">Jeg vil være her litt til</button>`}`);
+  if($('ddGo')){ $('ddGo').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); setTimeout(()=>{ if(!S.starNudge&&document.querySelector('#beacons .bstar')) starNudge(); else comeBackTomorrow(); },900); },400); }; return; }
   $('ddStay').onclick=closeSheet; $('ddBye').onclick=()=>{ closeSheet(); goodbye(); }; }
 function goodbye(){ const d=document.createElement('div'); d.id='byeScr'; d.innerHTML=`<div><div style="font-size:46px;color:#fff3cf;text-shadow:0 0 20px #ffd27a">☾</div><h2>Vi ses i morgen, in shā' Allāh</h2><p>Nytt vers om <b>${untilMidnight()}</b>.</p><p class="sm">Du kan sveipe appen bort nå.<br>Trykk hvor som helst for å gå tilbake.</p></div>`; document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on')); d.onclick=()=>{ d.classList.remove('on'); setTimeout(()=>d.remove(),500); }; try{ window.close(); }catch(e){} }
 
