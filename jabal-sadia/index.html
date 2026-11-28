@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "sadia", "who": "Sadia", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 28.11.2026 · 55b5b98"};(function(){var k="rawdah_resetv_sadia",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_sadia","jabal_sadia_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_sadia_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "sadia", "who": "Sadia", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 28.11.2026 · 1384ae5"};(function(){var k="rawdah_resetv_sadia",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_sadia","jabal_sadia_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_sadia_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1553,7 +1553,7 @@ function renderSection(){
   if(!doneToday()&&S.hud&&S.hud.day===dayStr()&&S.hud.show&&!S.hud.seen&&!S.active&&!busy&&S.vs>=2){ h+=hudSvg(168,452); b+=beacon(168,416,'En hærfugl har kommet',-22); }
   $('rainbow').innerHTML=(S.streak>0&&S.streak%7===0&&doneToday())?`<g opacity=".55">${['#e46a6a','#f2a14e','#f2d94e','#7fd36a','#6aa8e0','#9a7ae0'].map((c,i)=>`<path d="M-30 340 A230 230 0 0 1 420 340" fill="none" stroke="${c}" stroke-width="7" transform="translate(${i*3.5} ${i*7}) scale(${1-i*.018})"/>`).join('')}</g>`:'';
   if(inStell()&&q.id!=='beite') h+=`<g class="helper keeper">${shepherdSvg(318,660)}</g>`;
-  { const LL=lifeLayer(q.id), EG=eggLayer(q.id); h=hzLayer(q.id)+(R2&&q.id==='beite'?pastureBack():'')+(R2&&q.id==='frukt'?orchardBack():'')+LL.back+EG.back+fishLayer()+h+LL.front+EG.sky+(restored(q.id)?perchLayer(q.id):'')+signLayer(q.id)+wiseLayer(q.id)+r2Layer(q.id)+(KAHWA?raisinLayer(q.id)+rumiLayer(q.id):'')+weatherLayer()+(R2&&q.id==='taarn'?eerieFront():''); }
+  { const LL=lifeLayer(q.id), EG=eggLayer(q.id); h=hzLayer(q.id)+(R2&&q.id==='beite'?pastureBack():'')+(R2&&q.id==='frukt'?orchardBack():'')+LL.back+EG.back+fishLayer()+h+LL.front+EG.sky+(restored(q.id)?perchLayer(q.id):'')+signLayer(q.id)+wiseLayer(q.id)+r2Layer(q.id)+hmLayer(q.id)+(KAHWA?raisinLayer(q.id)+rumiLayer(q.id):'')+weatherLayer()+(R2&&q.id==='taarn'?eerieFront():''); }
   b+=r2Beacons(q.id); b+=bqEnd(); $('items').innerHTML=h; $('beacons').innerHTML=b; requestAnimationFrame(placeStar);
   $('prevQ').style.visibility=curQ>0?'visible':'hidden'; $('nextQ').style.visibility=curQ<3?'visible':'hidden';
 }
@@ -2997,8 +2997,9 @@ function suqScene(first){ if($('suqScn')) return; const i=first?0:(dayDiff('2026
 
 /* ================= PÅSKEEGG (bare noxp): kamelen som gråt ================= */
 const EGGON=()=>!!(window.JABAL&&(JABAL.skip||JABAL.egg));
+const NOXE=()=>!!(window.JABAL&&JABAL.skip);
 let _ctN=0,_ctT=0;
-function camelTap(){ if(!EGGON()||S.active) return hzTap('suq'); const t=Date.now(); if(t-_ctT>2500) _ctN=0; _ctT=t; _ctN++; haptic(8);
+function camelTap(){ if(!EGGON()||NOXE()||S.active) return hzTap('suq'); const t=Date.now(); if(t-_ctT>2500) _ctN=0; _ctT=t; _ctN++; haptic(8);
   if(_ctN<3){ snd.chime([196+_ctN*20],.05); return; } _ctN=0; if(S.egg) return toast('Kamelen hviler nå trygt på beitet.',2400); camelScene(); }
 function camelScene(){ if($('egScn')) return; closeSheet(); const d=document.createElement('div'); d.id='egScn';
   d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><g id="egC" transform="translate(420 640) scale(4)">${camel(0,0,1,'#b08050')}</g><g id="egT"></g></svg><div class="bsCap" id="egCap"></div><div class="bsBtns" id="egBtns"></div>`;
@@ -3016,8 +3017,36 @@ function camelScene(){ if($('egScn')) return; closeSheet(); const d=document.cre
     cap('Abū Dāwūd 2549','Så spurte han hvem som eide kamelen, og sa til den unge mannen: «Frykter du ikke Allah når det gjelder dette dyret som Allah har gitt deg? Den klaget til meg over at du sulter den og sliter den ut.»'); await next();
     cap(WN(),'Selv en kamel visste hvem den kunne gå til. Dyrene i hagen din hører deg også. Fra i dag får hun bo på beitet ditt.'); await next('Alḥamdulillāh');
     S.egg=dayStr(); save(); d.classList.remove('on'); setTimeout(()=>{ d.remove(); renderSection(); toast('Kamelen har flyttet inn på beitet 🐪',3000); const a=window._afterEgg; window._afterEgg=null; if(a) setTimeout(a,3400); },500); })(); }
-function eggReveal(then){ openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">VISMANNEN · ET SISTE ORD</p><h3>Du gikk forbi noe …</h3><div class="card mod">${wiseIcon()}<div style="flex:1"><p style="margin:0;font-style:italic">«Det var gjemt noe i hagen som ingen fortalte deg om. Ved suqen bak Beitet står to kameler. Trykker du tre ganger på en av dem, kommer hun bort til deg med en fortelling fra Profeten ﷺ. Vil du se?»</p><p style="margin:6px 0 0;font-size:12px;color:var(--gold2)">– vismannen</p></div></div><button class="btn" id="egGo">Vis meg</button><button class="btn ghost" id="egL">Neste gang</button>`);
-  $('egGo').onclick=()=>{ closeSheet(); window._afterEgg=then; setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='beite')); renderAll(); setTimeout(camelScene,900); },300); };
+/* noxp: fuglen som mistet ungene sine (Abū Dāwūd 2675) */
+function hmBird(sc,col){ return `<g transform="scale(${sc})"><path d="M-9 -2 Q-14 -10 -6 -12 L6 -10 Q12 -8 13 -2 Q8 4 -2 4 Q-8 3 -9 -2Z" fill="${col||'#8a5a3a'}"/><path d="M-6 -6 Q2 -2 10 -5 Q4 2 -4 2Z" fill="#c0553a"/><circle cx="9" cy="-8" r="5" fill="${col||'#8a5a3a'}"/><path d="M13 -9 l5 1.4 l-5 1.2Z" fill="#e0b04a"/><path d="M-9 -3 l-8 -3 l2 5Z" fill="#5a3a26"/><path d="M-1 3 v5 M3 3 v5" stroke="#3a2618" stroke-width="1.2"/><g class="hmw"><path d="M-4 -9 Q-2 -20 6 -16 Q4 -10 -1 -8Z" fill="#6a4228"/></g></g>`; }
+function hmLayer(q){ if(!NOXE()||q!=='roser'||S.active) return '';
+  if(S.egg) return `<g transform="translate(326 612)" onclick="event.stopPropagation();toast('Fuglen og de to ungene hennes. De har det godt her.',2400)" style="cursor:pointer"><ellipse rx="17" ry="6" fill="#6a4a2a"/><path d="M-17 -2 Q0 8 17 -2" stroke="#8a6a3a" stroke-width="3" fill="none"/><g transform="translate(-6 -6)">${hmBird(.55,'#a07a5a')}</g><g transform="translate(6 -6)">${hmBird(.55,'#a07a5a')}</g><g transform="translate(2 -20)">${hmBird(.9)}</g><rect x="-24" y="-34" width="48" height="44" fill="transparent"/></g>`;
+  if(S.vs<2) return '';
+  return `<g transform="translate(326 616)" onclick="event.stopPropagation();birdTap()" style="cursor:pointer"><g class="hmhop">${hmBird(1)}</g><rect x="-26" y="-30" width="52" height="44" fill="transparent"/></g>`; }
+(function(){ const st=document.createElement('style'); st.textContent='@keyframes hmHop{0%,60%,100%{transform:translate(0,0)}70%{transform:translate(-3px,-6px)}80%{transform:translate(2px,0)}88%{transform:translate(4px,-4px)}}@keyframes hmFl{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}.hmhop{animation:hmHop 2.4s infinite}.hmhop .hmw{transform-origin:0 -9px;animation:hmFl .35s infinite}'; document.head.appendChild(st); })();
+let _btN=0,_btT=0;
+function birdTap(){ if(S.active||S.egg) return; const t=Date.now(); if(t-_btT>2500) _btN=0; _btT=t; _btN++; haptic(8);
+  if(_btN<3){ snd.chime([880+_btN*90],.04); return; } _btN=0; birdScene(); }
+function birdScene(){ if($('egScn')||S.egg) return; closeSheet(); const d=document.createElement('div'); d.id='egScn';
+  d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><g transform="translate(110 640)"><path d="M-60 0 Q-40 -60 0 -70 Q40 -60 60 0Z" fill="#2c4a2e"/><circle cx="-24" cy="-40" r="6" fill="#d9475e"/><circle cx="20" cy="-30" r="6" fill="#d9475e"/></g><g id="egN" transform="translate(290 600)" opacity="0"><ellipse rx="34" ry="11" fill="#6a4a2a"/><path d="M-34 -4 Q0 16 34 -4" stroke="#8a6a3a" stroke-width="5" fill="none"/></g><g id="egK1" transform="translate(96 640)" opacity="0">${hmBird(1.3,'#a07a5a')}</g><g id="egK2" transform="translate(128 646)" opacity="0">${hmBird(1.3,'#a07a5a')}</g><g id="egB" transform="translate(300 380)"><g class="hmhop">${hmBird(3)}</g></g></svg><div class="bsCap" id="egCap"></div><div class="bsBtns" id="egBtns"></div>`;
+  document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
+  const $$=i=>document.getElementById(i), tl=(ms,fn)=>new Promise(r=>{ const a=performance.now(); (function f(n){ const k=Math.min(1,(n-a)/ms); fn(k); if(k<1) requestAnimationFrame(f); else r(); })(a); });
+  const cap=(w,t,src)=>{ const c=$$('egCap'); c.classList.remove('on'); setTimeout(()=>{ c.innerHTML=`<b>${esc(w)}</b><span>${esc(t)}</span>${src?`<small style="display:block;color:var(--muted);font-size:11.5px;margin-top:3px">${esc(src)}</small>`:''}`; c.classList.add('on'); },120); };
+  const next=l=>new Promise(r=>{ const b=$$('egBtns'); b.innerHTML=`<button class="btn">${esc(l||'…')}</button>`; b.classList.add('on'); b.querySelector('button').onclick=()=>{ b.classList.remove('on'); b.innerHTML=''; r(); }; });
+  const fly=(id,x0,y0,x1,y1,ms,sc)=>tl(ms,k=>$$(id).setAttribute('transform',`translate(${(x0+(x1-x0)*ease(k)).toFixed(1)} ${(y0+(y1-y0)*ease(k)-Math.sin(k*Math.PI)*60).toFixed(1)})${sc?' scale('+sc+')':''}`));
+  (async()=>{ snd.chime([988,880,988],.06);
+    let run=true, bx=300, by=380; const loop=(async()=>{ while(run){ await fly('egB',300,380,90,330,1400); bx=90; by=330; if(!run) break; await fly('egB',90,330,300,380,1400); bx=300; by=380; } })();
+    cap('Du fant et påskeegg!','Den lille fuglen flakser rundt deg og slår med vingene. Hun roer seg ikke.'); await next();
+    cap('Abū Dāwūd 2675','Vi var på reise med Profeten ﷺ. Vi så en liten rød fugl med to unger, og vi tok ungene. Fuglen kom og flakset og slo med vingene.','Ṣaḥīḥ ifølge al-Albānī'); await next();
+    cap('Abū Dāwūd 2675','Da Profeten ﷺ kom, sa han: «Hvem har gjort denne urolig ved å ta ungene hennes? Gi henne ungene tilbake.»'); await next('Gi ungene tilbake');
+    run=false; await loop; tl(600,k=>{ $$('egK1').setAttribute('opacity',k); $$('egK2').setAttribute('opacity',k); $$('egN').setAttribute('opacity',k); });
+    await new Promise(r=>setTimeout(r,700)); snd.chime([784,988,1175],.06);
+    await Promise.all([fly('egK1',96,640,280,592,1300),fly('egK2',128,646,302,594,1500),fly('egB',bx,by,292,556,1600)]);
+    d.querySelector('#egB .hmhop').classList.remove('hmhop');
+    cap(WN(),'Profeten ﷺ stanset en hel reise for én liten fugl. Ingen skapning er for liten for barmhjertighet. Fra i dag har hun et rede i hagen din.'); await next('Alḥamdulillāh');
+    S.egg=dayStr(); save(); d.classList.remove('on'); setTimeout(()=>{ d.remove(); renderSection(); toast('Fuglen har bygd rede i Rosehagen 🐦',3000); const a=window._afterEgg; window._afterEgg=null; if(a) setTimeout(a,3400); },500); })(); }
+function eggReveal(then){ openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">VISMANNEN · ET SISTE ORD</p><h3>Du gikk forbi noe …</h3><div class="card mod">${wiseIcon()}<div style="flex:1"><p style="margin:0;font-style:italic">«Det var gjemt noe i hagen som ingen fortalte deg om. ${NOXE()?'Nede til høyre i Rosehagen hopper en liten rødbrun fugl urolig rundt. Trykker du tre ganger på henne, får du vite hvorfor, og det er en fortelling fra Profeten ﷺ.':'Ved suqen bak Beitet står to kameler. Trykker du tre ganger på en av dem, kommer hun bort til deg med en fortelling fra Profeten ﷺ.'} Vil du se?»</p><p style="margin:6px 0 0;font-size:12px;color:var(--gold2)">– vismannen</p></div></div><button class="btn" id="egGo">Vis meg</button><button class="btn ghost" id="egL">Neste gang</button>`);
+  $('egGo').onclick=()=>{ closeSheet(); window._afterEgg=then; setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id===(NOXE()?'roser':'beite'))); renderAll(); setTimeout(NOXE()?birdScene:camelScene,900); },300); };
   $('egL').onclick=()=>{ closeSheet(); then&&setTimeout(then,400); }; }
 
 /* ================= 2.0: ÉN TING OM GANGEN (markører) ================= */
@@ -3105,7 +3134,7 @@ function pastureBack(){ const n=skyKey==='natt', d=skyKey==='kveld'||skyKey==='m
   for(let i=0;i<70;i++){ const y=390+r()*360, x=r()*390, sc=.5+(y-390)/360*1.1; if(Math.abs(x-195)<22+ (y-330)*.1) continue; h+=`<path d="M${x} ${y} l${-2*sc} ${-7*sc} M${x} ${y} l0 ${-9*sc} M${x} ${y} l${2.4*sc} ${-7*sc}" stroke="${r()<.5?P[3]:P[4]}" stroke-width="${1.1*sc}" stroke-linecap="round" opacity="${n?.55:.9}"/>`; }
   if(!n) for(let i=0;i<26;i++){ const y=400+r()*340, x=r()*390, sc=.5+(y-390)/360; if(Math.abs(x-195)<30) continue; h+=`<circle cx="${x}" cy="${y}" r="${1.6*sc}" fill="${['#f4efe2','#f2d94e','#e9a3c8','#f4efe2'][i%4]}" opacity=".85"/>`; }
   const bale=(x,y,sc)=>`<g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="0" cy="12" rx="22" ry="4" fill="rgba(0,0,0,.25)"/><rect x="-20" y="-12" width="40" height="24" rx="6" fill="${n?'#6a5a30':'#d9b86a'}" stroke="#1a1030" stroke-width="1.6"/><path d="M-12 -12 V12 M12 -12 V12" stroke="${n?'#4a3e20':'#a8873e'}" stroke-width="2"/><path d="M-16 -6 h8 M2 2 h10 M-14 6 h6" stroke="${n?'#7a6a3a':'#efd58a'}" stroke-width="1"/></g>`;
-  h+=bale(236,512,.75)+bale(362,560,.85); if(S.egg) h+=`<g class="hzcam" onclick="event.stopPropagation();toast('Kamelen fra suqen. Hun har det godt her.',2400)" style="cursor:pointer">${camel(70,500,1.6,'#b08050')}</g>`;
+  h+=bale(236,512,.75)+bale(362,560,.85); if(S.egg&&!NOXE()) h+=`<g class="hzcam" onclick="event.stopPropagation();toast('Kamelen fra suqen. Hun har det godt her.',2400)" style="cursor:pointer">${camel(70,500,1.6,'#b08050')}</g>`;
   h+=`<g transform="translate(320 520)"><path d="M-26 0 h52 l-6 14 h-40Z" fill="${n?'#3a2a1a':'#7a5230'}" stroke="#1a1030" stroke-width="1.6"/><rect x="-22" y="1" width="44" height="4" fill="${n?'#2a3a5a':'#7ab0d8'}" opacity=".8"/></g>`;
   return h; }
 
