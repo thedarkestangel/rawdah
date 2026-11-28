@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.KAHWA={"name": "saleem", "who": "Saleem", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "resetv": 2, "kskip": ["basar"], "kfinal": true, "build": "bygg 28.11.2026 · 359f4f7"};(function(){var k="rawdah_resetv_saleem",v="2";if(localStorage.getItem(k)!==v){["rawdah_kahwa_saleem","kahwa_saleem_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("kahwa_saleem_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.KAHWA={"name": "saleem", "who": "Saleem", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "resetv": 2, "kskip": ["basar"], "kfinal": true, "build": "bygg 28.11.2026 · 3855978"};(function(){var k="rawdah_resetv_saleem",v="2";if(localStorage.getItem(k)!==v){["rawdah_kahwa_saleem","kahwa_saleem_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("kahwa_saleem_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -504,7 +504,8 @@ body:has(#suqScn) #noteBtn,body:has(#suqScn) #bellBtn{display:none!important}#su
 body:has(#rumiScn) #items .wise{opacity:0}
 #tfScn{position:fixed;inset:0;z-index:119;background:#05040f;opacity:0;transition:opacity .6s}#tfScn.on{opacity:1}#tfScn svg{position:absolute;inset:0;width:100%;height:100%}.trock{transform-box:fill-box;transform-origin:50% 100%;animation:trock 2.2s ease-in-out infinite alternate}@keyframes trock{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .rz.droop>g{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(24deg);filter:saturate(.45) brightness(.8)}
-:is(body:has(#fnScn),body:has(#egScn),body:has(#suqScn)) :is(#taskPill,#bellBtn,#noteBtn,#kahwaBtn,#jabalBtn,#hikmaPill){display:none!important}
+:is(body:has(#fnScn),body:has(#egScn),body:has(#ibScn),body:has(#suqScn)) :is(#taskPill,#bellBtn,#noteBtn,#kahwaBtn,#jabalBtn,#hikmaPill){display:none!important}
+#ibScn{position:fixed;inset:0;z-index:117;background:linear-gradient(rgba(20,14,40,.25),rgba(8,6,20,.6));opacity:0;transition:opacity .5s}#ibScn.on{opacity:1}#ibScn svg{position:absolute;inset:0;width:100%;height:100%}body.noq #noteBtn{display:none!important}
 #egScn{position:fixed;inset:0;z-index:117;background:linear-gradient(rgba(40,24,10,.35),rgba(10,6,4,.7));opacity:0;transition:opacity .5s}#egScn.on{opacity:1}#egScn svg{position:absolute;inset:0;width:100%;height:100%}
 #fnScn{position:fixed;inset:0;z-index:117;background:linear-gradient(rgba(5,4,15,.25),rgba(5,4,15,.6));opacity:0;transition:opacity .5s}#fnScn.on{opacity:1}#fnScn svg{position:absolute;inset:0;width:100%;height:100%}body:has(#fnScn) #items .wise,body:has(#fnScn) #noteBtn{opacity:0}.manglass.blink{animation:mgb 2.6s ease-in-out 2}@keyframes mgb{0%,100%{fill:url(#manG)}40%,55%{fill:#ffe6a6;filter:drop-shadow(0 0 12px #ffd27a)}}
 #rumiScn{position:fixed;inset:0;z-index:117;background:linear-gradient(rgba(5,4,15,.15),rgba(5,4,15,.5));opacity:0;transition:opacity .5s}#rumiScn.on{opacity:1}#rumiScn svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1962,7 +1963,7 @@ function monSvg(id){ const g={
 function monThumb(id){ return `<svg viewBox="80 140 230 200" style="--sil:#1c1636;--glow:1;--sky3:#3a3070"><defs><linearGradient id="thg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a6a"/><stop offset=".7" stop-color="#8a4a7a"/><stop offset="1" stop-color="#e09a6a"/></linearGradient></defs><rect x="80" y="140" width="230" height="200" fill="url(#thg)"/>${regionScene(id,true)}</svg>`; }
 function surahsDone(){ let n=0; for(const s in S.hifz.prog){ const N=surahMeta?surahMeta[s-1].numberOfAyahs:0; if(N&&Array.from({length:N},(_,i)=>S.hifz.prog[s][i+1]||0).every(l=>l>=1)) n++; } return n; }
 function versesLearned(){ return hifzLearned().length; }
-function rihlaEarned(){ if(KAHWA) return S.vs>=1?3:0; if(JABAL) return (S.jb&&S.jb.allR)?MONS.length:jDay()>=7?2:jDay()>=1?1:0; return Math.min(MONS.length,(S.vs>=1?1:0)+(S.vs>=AT.fountain?1:0)+(S.chap||0)+Math.floor((S.daysTotal||0)/7)+Math.floor(versesLearned()/20)); }
+function rihlaEarned(){ if(KAHWA) return S.vs>=1?3:0; if(JABAL){ if(S.jb&&S.jb.allR) return MONS.length; if(R2) return (S.jb&&S.jb.d0end?1:0)+(jDay()>=2?1:0)+(jDay()>=7?1:0); return jDay()>=7?2:jDay()>=1?1:0; } return Math.min(MONS.length,(S.vs>=1?1:0)+(S.vs>=AT.fountain?1:0)+(S.chap||0)+Math.floor((S.daysTotal||0)/7)+Math.floor(versesLearned()/20)); }
 function rOrder(){ const N=MONS.length; let o=Array.isArray(S.rorder)?S.rorder.filter(i=>i<N):null;
   if(JABAL&&!o){ const mz=MONS.findIndex(m=>m.id==='mazar'), oth=MONS.map((m,i)=>i).filter(i=>i!==mz&&MONS[i].country!=='Pakistan'), r=oth[Math.floor(Math.random()*oth.length)]; o=Math.random()<.5?[mz,r]:[r,mz]; S.rorder=o; }
   if(!o){ o=Array.from({length:S.rihla||0},(_,i)=>i); }
@@ -2496,7 +2497,7 @@ function comeBackTomorrow(){ const lv=S.lastVerse&&S.lastVerse.day===dayStr()?S.
   if(lv) $('cbAgain').onclick=()=>openVerseRef(lv.ref,'DAGENS VERS · '+((catById(lv.cat)||{}).name||'').toUpperCase());
   if($('cbHifz')) $('cbHifz').onclick=()=>{ closeSheet(); openHifz(); };
   if($('cbWord')) $('cbWord').onclick=()=>{ closeSheet(); openWord(); };
-  $('cbClose').onclick=closeSheet; }
+  $('cbClose').onclick=closeSheet; if(R2&&window.JABAL&&!jt().d0end&&S.dayDone===dayStr()){ $('cbClose').textContent='Gå til hagen'; $('cbClose').className='btn'; $('cbClose').onclick=()=>{ closeSheet(); setTimeout(ibScene,700); }; } }
 function placeStar(){ const g=document.querySelector('#beacons .bstar'), sv=$('scene'); if(!g||!sv) return; const r=sv.getBoundingClientRect(); if(!r.height) return;
   const s=Math.max(r.width/390,r.height/760), crop=760-r.height/s, tb=$('secTitle').getBoundingClientRect().bottom-r.top;
   const want=crop+(tb+34)/s, dy=Math.max(0,want-200); g.setAttribute('transform',`translate(0 ${dy.toFixed(1)})`); g.classList.toggle('cmp',200+dy+70>335); }
@@ -3060,6 +3061,56 @@ function bqEnd(){ const L=(_bq||[]).filter(x=>!/^Rydd|Rydd /.test(x.l||'')); _bq
   info.forEach(x=>{ if(!shown.some(y=>Math.hypot(y.x-x.x,y.y-x.y)<80)) shown.push(x); });
   return shown.map(x=>x.h).join(''); }
 
+/* ================= JABAL: AVSLUTNINGEN PÅ DAG 0 – Ibrahim kommer løpende (finnes ikke i den ekte appen) ================= */
+const DURAG=`<path d="M-6.3 .5 Q-7 -7.8 0 -8.2 Q7 -7.8 6.3 .5 Q3 -2.6 0 -2.8 Q-3 -2.6 -6.3 .5Z" fill="#1d1f33" stroke="rgba(0,0,0,.3)" stroke-width=".5"/><path d="M-6 -1 Q0 -3.4 6 -1" stroke="#33365a" stroke-width="1.4" fill="none"/><path d="M5.6 -.6 Q10 3 8.6 10 M5.2 .4 Q8 5 6 11" stroke="#1d1f33" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+function ibFig(id){ return sageSvg(id,'#f6f3ec','#d8d2c4','#3a2416',['#17100c',3.5],DURAG); }
+function ibScene(){ if($('ibScn')||jt().d0end) return; closeSheet();
+  const d=document.createElement('div'); d.id='ibScn';
+  d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><g id="ibW">${wiseFig('ibWs')}</g><g id="ibY" transform="translate(196 652) scale(1.9)">${shepherdSvg(0,0).replace('class="walk"','')}</g><g id="ibI">${ibFig('ibIb')}</g><g id="ibQ" opacity="0"><circle r="15" fill="#e7c26b" stroke="#fff3cf" stroke-width="2"/><text y="7" text-anchor="middle" font-size="21" font-weight="800" fill="#2a1a06">?</text></g><g id="ibH" opacity="0">${hudArt()}</g></svg><div class="bsCap" id="ibCap"></div><div class="bsBtns" id="ibBtns"></div>`;
+  document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
+  const $$=i=>document.getElementById(i), tl=(ms,fn)=>new Promise(r=>{ const a=performance.now(); (function f(n){ const k=Math.min(1,(n-a)/ms); fn(k); if(k<1) requestAnimationFrame(f); else r(); })(a); }), wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const cap=(w,t)=>{ const c=$$('ibCap'); c.classList.remove('on'); setTimeout(()=>{ c.innerHTML=`<b>${esc(w)}</b><span>${esc(t)}</span>`; c.classList.add('on'); },120); };
+  const next=l=>new Promise(r=>{ const b=$$('ibBtns'); b.innerHTML=`<button class="btn">${esc(l||'…')}</button>`; b.classList.add('on'); b.querySelector('button').onclick=()=>{ b.classList.remove('on'); b.innerHTML=''; r(); }; });
+  const W=o=>sagePose('ibWs',Object.assign({x:96,y:650,s:2.3},o)); let ix=470;
+  const I=o=>sagePose('ibIb',Object.assign({x:ix,y:652,s:2.3},o)); W({}); I({});
+  let party=false; const cheer=()=>{ const t0=performance.now(); (function f(n){ if(!party||!$$('ibIb')) return; const t=n-t0, j=Math.abs(Math.sin(t/260)); I({jy:-j*9,al:150+Math.sin(t/120)*14,ar:-150-Math.sin(t/120+1)*14,h:Math.sin(t/200)*6}); requestAnimationFrame(f); })(t0); };
+  (async()=>{ await wait(700);
+    cap(WNU(),'«Takk f …»'); W({ar:-40}); await wait(1500);
+    snd.chime([659,784,988],.05);
+    await tl(1500,k=>{ ix=470-180*k; I({jy:-Math.abs(Math.sin(k*Math.PI*6))*8,al:30*Math.sin(k*40),ar:-30*Math.sin(k*40),r:-6}); });
+    W({ar:0,h:-10}); party=true; cheer();
+    cap('IBRAHIM','«Vent, vent! As-salāmu ʿalaykum! Jeg er Ibrahim, han som lager Rawdah.»'); await next();
+    cap('IBRAHIM','«Takk for at du gadd å sitte gjennom den lange introdagen! Jeg vet at den er lang, men jeg jobber med saken til appen skal lanseres offentlig, in shā\' Allāh.»'); await next();
+    party=false; await wait(60); I({al:0,ar:-70,h:8});
+    const q=$$('ibQ'); q.setAttribute('transform',`translate(${ix+12} 560)`); await tl(500,k=>{ q.setAttribute('opacity',k); q.setAttribute('transform',`translate(${ix+12} ${560-30*k}) scale(${.4+.6*k})`); });
+    cap('IBRAHIM',`«Én ting til. Denne har jeg hatt i lomma: notatboka di. Ser du en feil, blir forvirret eller får en idé, trykker du på spørsmålstegnet og skriver det ned med én gang. Appen husker selv hvor du var.${TCFG&&TCFG.noteLock?' Notatene sendes til meg når testuka er ferdig.':''}»`); await next('Skjønner');
+    { const nb=$('noteBtn'); jt().noteShow=1; save(); renderTop(); const sv=d.querySelector('svg').getBoundingClientRect(), k=Math.max(sv.width/390,sv.height/760), oy=sv.top+sv.height-760*k, ox=sv.left+(sv.width-390*k)/2, r=nb?nb.getBoundingClientRect():null;
+      const tx=r&&r.width?(r.left+r.width/2-ox)/k:360, ty=r&&r.width?(r.top+r.height/2-oy)/k:330; nb&&(nb.style.visibility='hidden');
+      await tl(900,e=>{ const x=ix+12+(tx-ix-12)*e, y=530+(ty-530)*e-Math.sin(e*Math.PI)*60; q.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`); });
+      q.setAttribute('opacity',0); if(nb){ nb.style.visibility=''; nb.classList.add('ping'); setTimeout(()=>nb.classList.remove('ping'),3000); } snd.chime([784,1047],.05); I({ar:0,h:0}); }
+    cap('IBRAHIM','«Den ligger her på siden nå. Og så ville jeg bare si at …»'); await wait(1700);
+    const h=$$('ibH'); h.setAttribute('opacity',1); snd.hoopoe&&snd.hoopoe();
+    await tl(1700,k=>{ const x=420+(ix+2-420)*k, y=120+(530-120)*k+Math.sin(k*Math.PI)*-40; h.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(.55)`); });
+    I({h:-14,al:-20,ar:20,sy:.96}); await wait(300); I({h:-6});
+    cap(WNU(),'«Ha! Hærfuglen satte seg rett på hodet ditt, Ibrahim. Og han har med et brev, fra et sted langt borte.»'); await next('Åpne brevet');
+    jt().d0end=1; rOrder(); S.rihla=Math.max(S.rihla||0,1); S.rdates=S.rdates||{}; { const m=MONS[rOrder()[0]]; S.rdates[m.id]=S.rdates[m.id]||dayStr(); } S.rSeen=Math.max(S.rSeen||0,1); S.rihlaIntro=1; save(); logEvent('Rihla: hærfuglen kom hjem med et forseglet brev.');
+    d.classList.remove('on'); await wait(500); d.remove(); renderSection(); openRihlaIntro(rOrder()[0]);
+    let calm=0; await new Promise(r=>{ const t=setInterval(()=>{ calm=$('sheet').classList.contains('on')||SQ.length?0:calm+1; if(calm>=4){ clearInterval(t); r(); } },300); });
+    ibEnd(); })(); }
+function ibEnd(){ const d=document.createElement('div'); d.id='ibScn';
+  d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice">${wiseFig('ibWs')}<g id="ibY" transform="translate(196 652) scale(1.9)">${shepherdSvg(0,0).replace('class="walk"','')}</g>${ibFig('ibIb')}</svg><div class="bsCap" id="ibCap"></div><div class="bsBtns" id="ibBtns"></div>`;
+  document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
+  const $$=i=>document.getElementById(i), tl=(ms,fn)=>new Promise(r=>{ const a=performance.now(); (function f(n){ const k=Math.min(1,(n-a)/ms); fn(k); if(k<1) requestAnimationFrame(f); else r(); })(a); }), wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const cap=(w,t)=>{ const c=$$('ibCap'); c.classList.remove('on'); setTimeout(()=>{ c.innerHTML=`<b>${esc(w)}</b><span>${esc(t)}</span>`; c.classList.add('on'); },120); };
+  const next=l=>new Promise(r=>{ const b=$$('ibBtns'); b.innerHTML=`<button class="btn">${esc(l||'…')}</button>`; b.classList.add('on'); b.querySelector('button').onclick=()=>{ b.classList.remove('on'); b.innerHTML=''; r(); }; });
+  sagePose('ibWs',{x:96,y:650,s:2.3}); sagePose('ibIb',{x:290,y:652,s:2.3}); sagePose('ibWs',{x:96,y:650,s:2.3,al:140,ar:-140,h:-8});
+  (async()=>{ await wait(600);
+    cap(WNU(),'«Subḥānallāh … så mye på én dag! Alle sammen ut av hagen! Vi ses i morgen, in shā\' Allāh.»'); await next('Ut av hagen');
+    const y=$$('ibY'); await tl(1800,k=>{ sagePose('ibWs',{x:96-200*k,y:650,s:2.3,jy:-Math.abs(Math.sin(k*Math.PI*5))*3}); sagePose('ibIb',{x:290+200*k,y:652,s:2.3,jy:-Math.abs(Math.sin(k*Math.PI*6))*5,al:150,ar:-150}); y.setAttribute('transform',`translate(${196+230*k} 652) scale(1.9)`); });
+    d.classList.remove('on'); await wait(500); d.remove(); renderSection();
+    openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">⛰️ EN LITEN BESKJED FRA IBRAHIM</p><h3>Takk for tålmodigheten!</h3><p>Denne scenen på slutten finnes ikke i den ekte appen. Jeg ville bare lage noe morsomt.</p><p>Bruk resten av dagen på noe godt, så ses vi i morgen.</p><div class="card"><p style="margin:0;font-size:14px;line-height:1.6">🔔 Ikke glem å legge påminnelsen i kalenderen din.<br>💾 Og ikke glem å lagre fremgangen din.</p></div><button class="btn" id="ibR">🔔 Legg i kalenderen</button><button class="btn ghost" id="ibB">💾 Lagre fremgangen</button><button class="btn ghost" id="ibOk">Maʿa s-salāma</button>`);
+    $('ibR').onclick=jRemind; $('ibB').onclick=openBackup; $('ibOk').onclick=closeSheet; })(); }
+
 /* ================= 2.0: VEILEDEREN SIER FRA NÅR EN HAGE VÅKNER ================= */
 const WAKE={beite:['BEITET','Flokken har kommet hjem','«Hører du bjellene? Flokken har funnet veien hjem til Beitet. Trykk på dyrene for å gi dem mat. Mette dyr gir melk, ull og egg, og det kan du bytte i suqen.»'],
  frukt:['FRUKTHAGEN','Frukthagen har våknet','«Kjenner du duften? Trærne i Frukthagen bærer igjen. Når frukten er moden, trykker du for å høste et kort med kunnskap. Gode gjerninger gir frø du kan så.»']};
@@ -3226,7 +3277,7 @@ function tour0(){ const q=id=>QUADS.findIndex(x=>x.id===id), F=isF()?'gjeterinne
    {q:'taarn',svg:[195,290,150,220],zoom:1.5,w:1,k:'LYSETS TÅRN',t:'Manāraen i tåka',d:W('Tårnet sover i tåka. Rundt i alle hagene ligger tegn fra Koranens fortellinger. Finner du dem, letter tåka litt. Men du lurer kanskje på hva tårnet var? La meg fortelle deg.'),btn:'Fortell'},
    {q:'taarn',pre:towerFlashback,svg:[195,290,150,220],zoom:1.5,w:1,k:'LYSETS TÅRN',t:'Slik står det nå',d:W('Mørkt. Stille. Men steinene står fortsatt.')},
    null,null,
-   {q:'roser',el:'#noteBtn',if:()=>!!(TCFG&&TCFG.notes&&$('noteBtn')),pad:8,round:30,w:1,k:'NOTATBOKA',t:'Før du begynner',d:W('Du tester en tidlig versjon. Ser du feil, blir forvirret eller får en idé, trykk på spørsmålstegnet og skriv det ned med én gang. Appen husker selv hvor du var.')+(TCFG&&TCFG.noteLock?' Notatene sendes til Ibrahim når testuka er ferdig.':'')},
+   {q:'roser',el:'#noteBtn',if:()=>!!(TCFG&&TCFG.notes&&$('noteBtn')&&!JABAL),pad:8,round:30,w:1,k:'NOTATBOKA',t:'Før du begynner',d:W('Du tester en tidlig versjon. Ser du feil, blir forvirret eller får en idé, trykk på spørsmålstegnet og skriv det ned med én gang. Appen husker selv hvor du var.')+(TCFG&&TCFG.noteLock?' Notatene sendes til Ibrahim når testuka er ferdig.':'')},
    {q:'roser',el:'#beacons .bstar path',pad:30,round:80,w:1,k:'STJERNEN',t:'Alt begynner med ett vers',d:W('Ser du stjernen? Det er den siste flammen fra lykta, satt på himmelen av hærfuglen. Hver dag gir den deg ett vers. Trykk på den når du er klar.'),last:'Bismillāh'}];
   const steps=[
    {q:'roser',center:1,w:1,k:WNU(),t:'Velkommen til Rawdah',d:W(`As-salāmu ʿalaykum, ${F}. ${R2?'Jeg heter '+WN()+'. ':''}Velkommen til hagen, eller det som er igjen av den. Kom, så viser jeg deg rundt.`)},
@@ -3301,7 +3352,7 @@ const QTOUR={
     :[{svg:[180,640,180,120],zoom:1.9,k:'BEITET',t:'Beitet ligger i ruiner',d:`Her ved bålet er deg, gjeter${isF()?'innen':'en'}. Etter ${AT.beite} vers-økter kommer dyrene tilbake (${Math.min(S.vs,AT.beite)}/${AT.beite}). Trykker du på deg selv, får du hjelp med dagens oppgaver.`}],
   frukt:()=>[{svg:[195,560,280,200],zoom:1.5,k:'FRUKTHAGEN',t:restored('frukt')?'Trær som bærer frukt':'Frukthagen venter',d:restored('frukt')?(R2?'Når frukten er moden, trykker du for å høste et kort: daddel gir hadith, oliven Allahs navn, granateple duʿāʾ og druer fortellinger. Kortene samles i Skatter.':'Nye trær plantes etter hvert som du gjør økter. Når frukten er moden, trykker du for å høste den og får nur.'):`Etter ${AT.frukt} vers-økter kan de første trærne plantes her (${Math.min(S.vs,AT.frukt)}/${AT.frukt}). Til da er det bare ruiner og håp.`}]};
 let _tourT=0; setInterval(()=>{ if(sheetBusy()&&$('toast').classList.contains('on')) $('toast').classList.remove('on'); },250);
-function tourCheck(){ if(S.active||busy||sheetBusy()||(R2&&Date.now()-(window.__evAt||0)<evGap())||document.querySelector('.hdl,#fnScn,#suqScn,#egScn')||!S.introSeen||$('tour')||$('baytScene')||$('sheet').classList.contains('on')||$('toast').classList.contains('on')||TQ.length||$('kpB')||document.querySelector('.coin,.starfly')||SQ.length||$('intro').classList.contains('on')||document.querySelector('.veil,.kbub.thanks,.coin')) { _tourT=0; return; }
+function tourCheck(){ if(S.active||busy||sheetBusy()||(R2&&Date.now()-(window.__evAt||0)<evGap())||document.querySelector('.hdl,#fnScn,#suqScn,#egScn,#ibScn')||!S.introSeen||$('tour')||$('baytScene')||$('sheet').classList.contains('on')||$('toast').classList.contains('on')||TQ.length||$('kpB')||document.querySelector('.coin,.starfly')||SQ.length||$('intro').classList.contains('on')||document.querySelector('.veil,.kbub.thanks,.coin')) { _tourT=0; return; }
   if(!_tourT){ _tourT=Date.now(); return; } if(Date.now()-_tourT<3200) return; _tourT=0;
   if(!S.tour1){ S.tour1=1; save(); return; }
   if(R2&&S.vs>=1&&!S.starNudge&&S.dayDone===dayStr()&&view==='sec'&&QUADS[curQ].id==='roser'&&document.querySelector('#beacons .bstar')){ S.starNudge=1; save(); window.__evAt=Date.now(); const st='#beacons .bstar';
@@ -3312,7 +3363,7 @@ setInterval(tourCheck,700);
 /* ================= VARSLER: én om gangen + Meldinger (🔔) ================= */
 window.__lt=0; addEventListener('pointerdown',()=>{ window.__lt=Date.now(); },true);
 const SQ=window.__SQ=[];
-function sheetBusy(){ return $('sheet').classList.contains('on')||!!$('baytScene')||!!$('tour')||!!$('rumiScn')||!!$('kfScn')||!!$('introScn')||!!$('tfScn')||!!$('suqScn')||!!$('fnScn')||!!$('egScn'); }
+function sheetBusy(){ return $('sheet').classList.contains('on')||!!$('baytScene')||!!$('tour')||!!$('rumiScn')||!!$('kfScn')||!!$('introScn')||!!$('tfScn')||!!$('suqScn')||!!$('fnScn')||!!$('egScn')||!!$('ibScn'); }
 /* Regissøren: bare ett innslag om gangen. Det neste slippes fram først når skjermen har vært rolig en liten stund. */
 function stageBusy(ignoreToast){ return sheetBusy()||!!$('prolog')||$('intro').classList.contains('on')||(!ignoreToast&&$('toast').classList.contains('on'))||!!document.querySelector('.kbub,.coin,.veil,.starfly,.hdl,#byeScr'); }
 const EVQ=[]; function evGap(){ return (S.vs||0)<=1?40000:20000; }
@@ -3518,7 +3569,7 @@ async function baytExit(done){ if($('baytScene')) return; closeSheet(); const d=
 
 
 function openSheet(html){ const auto=Date.now()-window.__lt>2500, e=auto?inboxLog(html):null;
-  if((auto&&(stageBusy()||Date.now()-(window.__busyAt||0)<2500))||$('baytScene')||$('tour')||$('rumiScn')||$('kfScn')||$('introScn')||$('fnScn')||$('suqScn')||$('egScn')||$('tfScn')){ const w=document.createElement('div'); w.innerHTML='<div class="grab"></div>'+html; $('sheetQ').prepend(w); SQ.push({w,id:e&&e.id});
+  if((auto&&(stageBusy()||Date.now()-(window.__busyAt||0)<2500))||$('baytScene')||$('tour')||$('rumiScn')||$('kfScn')||$('introScn')||$('fnScn')||$('suqScn')||$('egScn')||$('ibScn')||$('tfScn')){ const w=document.createElement('div'); w.innerHTML='<div class="grab"></div>'+html; $('sheetQ').prepend(w); SQ.push({w,id:e&&e.id});
     const sh=$('sheet'); sh.id='sheetCur'; w.id='sheet'; Promise.resolve().then(()=>{ w.id=''; sh.id='sheet'; }); updBell(); return; }
   _openSheet(html); if(e){ $('sheet').dataset.nid=e.id; inboxSeen(e.id); } updBell(); }
 function closeSheet(){ try{ if(stage.scrollTop) stage.scrollTop=0; if(document.scrollingElement.scrollTop) document.scrollingElement.scrollTop=0; }catch(e){} { const nid=$('sheet').dataset.nid; if(nid&&Date.now()-window.__lt<1500){ const e=(S.inbox||[]).find(x=>x.id===nid); if(e){ e.seen=1; save(); } } setTimeout(updBell,50); } if(JABAL&&$('cvOk')){ jt()['cv'+dayStr()]=1; save(); } $('sheet').classList.remove('on'); $('scrim').classList.remove('on'); if(JABAL&&!S.active) setTimeout(()=>{ if(!$('sheet').classList.contains('on')&&!$('intro').classList.contains('on')&&!titleOn) jQueue(); },700); if(KAHWA){ if(kt().pcN>=2&&!kt().n_rihla){ setTimeout(()=>kNote('rihla'),500); } else kQueue(); } if(S._hintPend&&!S.active){ S._hintPend=false; setTimeout(()=>{ if(!$('sheet').classList.contains('on')) maybeSignHint(); else S._hintPend=true; },900); } }
@@ -4295,7 +4346,7 @@ function automationHTML(url){
 const NURLV=[[0,'Glød'],[40,'Talglys'],[120,'Lampe'],[260,'Lykt'],[480,'Fakkel'],[800,'Fullmåne'],[1300,'Morgenrøde']];
 const PALV=[0,0,1,2,2,3,4]; function palSync(i){ const t=PALV[i]||0; if(R2&&t>(S.palace||0)){ S.palace=t; save(); drawHorizon(); evPush(()=>{ snd.chime([523,659,784,1047],.07); toast(`Lyset ditt bygger: palasset har fått trinn ${t} av 4 🕌`,3800); },'pal'+t); } }
 function nurLv(n){ n=n==null?S.nur:n; let i=0; NURLV.forEach((l,k)=>{ if(n>=l[0]) i=k; }); return i; }
-function renderTop(){ document.body.classList.toggle('pre0',!!(R2&&!S.tour0)); if(R2){ document.body.classList.add('r2'); $('bookLbl').textContent='Dagbok'; { const l=$('learnBtn').querySelector('.ibl'); if(l) l.textContent='Skatter'; } const i=nurLv(); $('nur').textContent=S.nur; if(!$('nurLv')) $('nurChip').innerHTML='<b id="rest">0%</b> · ✦ <b id="nurLv"></b><b id="nur" hidden>0</b>'; $('nurLv').textContent=NURLV[i][1]; palSync(i); if(S.nurLv!=null&&i>S.nurLv){ S.nurLv=i; save(); setTimeout(()=>toast(`Lyset ditt har vokst: ${NURLV[i][1]} ✦`,3600),1200); } else if(S.nurLv==null){ S.nurLv=i; save(); } } $('nur').textContent=S.nur; $('rest').textContent=restorePct()+' %'; }
+function renderTop(){ document.body.classList.toggle('pre0',!!(R2&&!S.tour0)); document.body.classList.toggle('noq',!!(R2&&window.JABAL&&!(S.jb&&S.jb.noteShow))); if(R2){ document.body.classList.add('r2'); $('bookLbl').textContent='Dagbok'; { const l=$('learnBtn').querySelector('.ibl'); if(l) l.textContent='Skatter'; } const i=nurLv(); $('nur').textContent=S.nur; if(!$('nurLv')) $('nurChip').innerHTML='<b id="rest">0%</b> · ✦ <b id="nurLv"></b><b id="nur" hidden>0</b>'; $('nurLv').textContent=NURLV[i][1]; palSync(i); if(S.nurLv!=null&&i>S.nurLv){ S.nurLv=i; save(); setTimeout(()=>toast(`Lyset ditt har vokst: ${NURLV[i][1]} ✦`,3600),1200); } else if(S.nurLv==null){ S.nurLv=i; save(); } } $('nur').textContent=S.nur; $('rest').textContent=restorePct()+' %'; }
 function renderAll(){ updateGates(); updHikmaPill(); if(KAHWA) $('kahwaBtn').style.display=S.active?'none':''; if(JABAL) updJabalBtn(); renderTasks(); renderTop(); drawLanterns(); updatePings(); if(view==='over') renderCarpet(); else renderSection(); }
 stage.classList.toggle('showtl',!!S.settings.tl); $('aTl').classList.toggle('on',!!S.settings.tl); $('qTlB').classList.toggle('on',!!S.settings.tl);
 S.farm=S.farm||{fence:0,stall:false,trau:false}; S.young=S.young||[]; S.korn=S.korn??0; S.fiskemat=S.fiskemat??5; S.daysTotal=S.daysTotal??(S.doneDays||[]).length; rOrder(); S.feed=S.feed??10; S.eggs=S.eggs||{}; S.oil=S.oil??5; S.goods=Object.assign({ull:0,melk:0,egg:0,frukt:0,honning:0},S.goods||{}); S.picks=S.picks||[]; S.themes=S.themes||{}; S.upg=S.upg||{}; S.palace=S.palace||0; S.fish=S.fish||0; S.flock.hens=S.flock.hens||0; S.flock.goats=S.flock.goats||0;
