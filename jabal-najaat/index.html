@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 28.11.2026 · 391dd35"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 29.11.2026 · c7c3f37"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1972,7 +1972,7 @@ function rOrder(){ const N=MONS.length; let o=Array.isArray(S.rorder)?S.rorder.f
   return o; }
 const isUnl=i=>rOrder().indexOf(i)<(S.rihla||0);
 const latestMon=()=>rOrder()[Math.max(0,(S.rihla||1)-1)];
-function checkRihla(){ if(R2&&S.dayDone!==dayStr()&&!(JABAL&&jt().allR)) return; rOrder(); const n=rihlaEarned(); S.rihla=S.rihla||0; if(n>S.rihla){ const first=S.rihla; S.rihla=n; S.rdates=S.rdates||{}; const O=rOrder(); for(let k=first;k<n;k++){ const m=MONS[O[k]]; S.rdates[m.id]=S.rdates[m.id]||dayStr(); logEvent('Rihla: hærfuglen kom hjem med et forseglet brev.'); } save(); const show=()=>{ if($('intro').classList.contains('on')||document.querySelector('.sheetwrap.on,#sheetWrap.on')) return setTimeout(show,2500); S.rSeen=n; save(); renderSection(); if(!S.rihlaIntro){ S.rihlaIntro=1; save(); snd.hoopoe(); openRihlaIntro(rOrder()[n-1]); } else openPostcard(rOrder()[n-1],true); }; if(R2){ evPush(()=>letterCall(show),'letter'); } else setTimeout(show,5200); } }
+function checkRihla(direct){ if(!direct&&window.__ldPend) return; if(R2&&S.dayDone!==dayStr()&&!(JABAL&&jt().allR)) return; rOrder(); const n=rihlaEarned(); S.rihla=S.rihla||0; if(n>S.rihla){ const first=S.rihla; S.rihla=n; S.rdates=S.rdates||{}; const O=rOrder(); for(let k=first;k<n;k++){ const m=MONS[O[k]]; S.rdates[m.id]=S.rdates[m.id]||dayStr(); logEvent('Rihla: hærfuglen kom hjem med et forseglet brev.'); } save(); const show=()=>{ if($('intro').classList.contains('on')||document.querySelector('.sheetwrap.on,#sheetWrap.on')) return setTimeout(show,2500); S.rSeen=n; save(); renderSection(); if(!S.rihlaIntro){ S.rihlaIntro=1; save(); snd.hoopoe(); openRihlaIntro(rOrder()[n-1]); } else openPostcard(rOrder()[n-1],true); }; if(direct){ _postShow=show; renderSection(); setTimeout(()=>hudDeliver(),400); } else if(R2){ evPush(()=>letterCall(show),'letter'); } else setTimeout(show,5200); } }
 const FLAGS={
  Pakistan:`<rect width="30" height="20" fill="#01411c"/><rect width="7.5" height="20" fill="#fff"/><circle cx="19.5" cy="10" r="5.2" fill="#fff"/><circle cx="21" cy="8.8" r="4.6" fill="#01411c"/><circle cx="22.6" cy="7.2" r="1.3" fill="#fff"/>`,
  India:`<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/>`,
@@ -3409,7 +3409,13 @@ function selfTap(e){ haptic(8); ensureTasks(); const L=(S.tasks.list||[]).filter
   $('hgX').onclick=closeSheet; $('sheet').querySelectorAll('[data-hg]').forEach(b=>b.onclick=()=>taskGuide(b.dataset.hg)); }
 /* Alt er gjort i dag: ta vare på deg selv */
 function dayAllDone(){ ensureTasks(); return doneToday()&&S.tasks.list.length&&S.tasks.list.every(t=>t.prog>=t.goal); }
-function dayCheck(){ if(S.dayDone===dayStr()||!dayAllDone()) return; S.dayDone=dayStr(); save(); setTimeout(()=>dayDone(false),4200); }
+function dayCheck(){ if(S.dayDone===dayStr()||!dayAllDone()) return; S.dayDone=dayStr(); save();
+  if(R2&&window.JABAL&&jt().d0end&&rihlaEarned()>(S.rihla||0)){ window.__ldPend=1; return setTimeout(letterDay,3200); }
+  setTimeout(()=>dayDone(false),4200); }
+function letterDay(){ window.__lt=Date.now();
+  openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Kom til hagen!</h3><p style="margin:0">«Kom til Rosehagen, fort. Jeg tror noen er på vei hjem fra en lang reise.»</p></div></div><button class="btn" id="ldGo">Ta meg til hagen</button>`);
+  $('ldGo').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); setTimeout(()=>{ const before=S.rSeen||0; checkRihla(true);
+    let calm=0; const t=setInterval(()=>{ const busy2=(S.rSeen||0)<=before||_postShow||$('sheet').classList.contains('on')||SQ.length||document.querySelector('.hletter,.hdl'); calm=busy2?0:calm+1; if(calm>=5){ clearInterval(t); window.__ldPend=0; dayDone(false); } },300); },900); },400); }; }
 function dayDone(manual){ openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">ALT ER GJORT I DAG · MASHALLAH</p><h3>Ta vare på deg selv også</h3>
   <div class="card"><p style="margin:0;font-family:var(--serif);font-size:17px;line-height:1.45">«Kroppen din har en rett over deg.»</p><p style="margin:6px 0 0;font-size:12px;color:var(--muted)">Profeten ﷺ · Bukhari</p></div>
   <p>Hagen er stelt, og dagens vers er ditt. En muslim skal også ta vare på seg selv: drikk vann, be når tiden kommer, sov godt, og bruk tid med menneskene rundt deg.</p>${S.tasks&&S.tasks.deed&&!S.tasks.deed.done?`<div class="card deed"><p style="margin:0;font-size:14px">🤲 Dagens gode gjerning venter fortsatt: <b>${esc(deedOf(S.tasks.deed)[0])}</b></p></div>`:''}
@@ -4807,7 +4813,7 @@ if(QS.has('rose')){ history.replaceState(null,'',location.pathname); setTimeout(
 else if(S.snooze&&S.snooze.until<Date.now()&&S.snooze.until>Date.now()-6*3600e3&&!doneToday()&&!S.snooze.told){ S.snooze.told=true; save(); setTimeout(()=>toast('Utsettelsen er over. Trykk på stjernen når du er klar.',3500),900); }
 setTimeout(()=>{ if(!weekly()) showUnseen(); },500);
 if(R2&&S.rSeen==null){ S.rSeen=S.rihla||0; save(); }
-if(R2) setInterval(()=>{ if(S.introSeen&&S.tour0&&!S.active&&S.dayDone===dayStr()&&rihlaEarned()>(S.rihla||0)) checkRihla(); },5000);
+if(R2) setInterval(()=>{ if(!window.__ldPend&&S.introSeen&&S.tour0&&!S.active&&S.dayDone===dayStr()&&rihlaEarned()>(S.rihla||0)) checkRihla(); },5000);
 fetchSurahList().then(l=>{ surahMeta=surahMeta||l; if(!R2&&(S.rihla||0)>0&&!S.rihlaIntro&&S.introSeen){ S.rihlaIntro=1; save(); setTimeout(()=>{ if(!$('sheet').classList.contains('on')) openRihlaIntro(latestMon()); else S.rihlaIntro=0; },1500); } const before=S.rihla||0; if(rihlaEarned()>before&&S.introSeen) checkRihla(); }).catch(()=>{});
 if(!KAHWA&&!JABAL&&'serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__rawdah={openLearn,openWell,wellNudge,openHikma,openScholar,hikmaTick,HIKMA,showAway,dailyCheck,signTap,SIGNS,openNur,openGuide,showTitle,EGGS,eggTap,enoughToday,backupNudge,shortHTML,travTalk,lifeLayer,spin,openRihlaIntro,rihlaNext,openRihla,openPostcard,MONS,checkRihla,playChapter,openAlbum,weekly,snd,openShop,openBook,openBackup,receiveRose,giftRose,b64e,special,S,save,renderAll,enterQuad,toOverview,dayStr,addDays,openWord,openHifz,openMeg,get Q(){return Q;},get sess(){return sess;}};
