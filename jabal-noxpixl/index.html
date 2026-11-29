@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "noxpixl", "who": "noxp (Pixel)", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "skip": true, "resetv": 2, "build": "bygg 29.11.2026 · ec572ff"};(function(){var k="rawdah_resetv_noxpixl",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_noxpixl","jabal_noxpixl_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_noxpixl_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "noxpixl", "who": "noxp (Pixel)", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "skip": true, "resetv": 2, "build": "bygg 29.11.2026 · d670f5b"};(function(){var k="rawdah_resetv_noxpixl",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_noxpixl","jabal_noxpixl_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_noxpixl_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -506,6 +506,8 @@ body:has(#rumiScn) #items .wise{opacity:0}
 .rz.droop>g{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(24deg);filter:saturate(.45) brightness(.8)}
 :is(body:has(#fnScn),body:has(#egScn),body:has(#ibScn),body:has(#suqScn)) :is(#taskPill,#bellBtn,#noteBtn,#kahwaBtn,#jabalBtn,#hikmaPill){display:none!important}
 body:has(#sheet.on) #noteBtn,body:has(#tour) #noteBtn{display:none!important}
+@media (prefers-reduced-motion: reduce){.tw,.lantern,.shimmer,.sway,.hop,.graze,.wag,.cape,.walk,.walk .fl,.bb,.flm,.rain,.bfly,.bfly .wing,.bw,.fj,.fsplash,.swhale,.sbee,.lbirds,.lboat,.crest,.dove,.fan,.aur,.shoot,.hzlamp,.hzflag,.hzsmk circle,.hzcam,.hzarm,.hzfog ellipse,.ecirc,.manglint,.storm i,.dust i,.hmhop,.hmhop .hmw,.slamp,.stail,.sflame,.pst,.itw{animation:none!important}}
+.tapglow{position:fixed;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,230,166,.9);pointer-events:none;z-index:999;animation:tapg .38s ease-out forwards}@keyframes tapg{from{transform:scale(.4);opacity:1}to{transform:scale(1.25);opacity:0}}
 #lanterns.adhlit .lantern .lg{filter:drop-shadow(0 0 6px #ffd27a) brightness(1.25)}
 #ibScn{position:fixed;inset:0;z-index:117;background:linear-gradient(rgba(20,14,40,.25),rgba(8,6,20,.6));opacity:0;transition:opacity .5s}#ibScn.on{opacity:1}#ibScn svg{position:absolute;inset:0;width:100%;height:100%}body.noq #noteBtn{display:none!important}
 #egScn{position:fixed;inset:0;z-index:117;background:linear-gradient(rgba(40,24,10,.35),rgba(10,6,4,.7));opacity:0;transition:opacity .5s}#egScn.on{opacity:1}#egScn svg{position:absolute;inset:0;width:100%;height:100%}
@@ -3105,6 +3107,10 @@ function openAdhkar(w,short){ w=w||adhNow(); let i=0, c=0; const L=short?ADHK.sl
     openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${w==='m'?'☀️ MORGEN':'🌙 KVELD'}</p><h3>Bārakallāhu fīk</h3><p>${w==='m'?'Dagen er begynt med Allahs navn. Se på rosene dine i dag, det ligger dugg på dem.':'Kvelden er lagt i Allahs hender. Lyktene i Rosehagen lyser for deg i kveld.'}</p><button class="btn" id="adOk">Til hagen</button>`);
     $('adOk').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); },300); }; };
   draw(); }
+{ const t0=dayStr(), last=S.lastOpenDay; S.lastOpenDay=t0; save(); if(window.JABAL&&R2&&last&&S.tour0&&dayDiff(last,t0)>=2) window._wbGap=dayDiff(last,t0); }
+setInterval(()=>{ if(!window._wbGap||S.active||!S.introSeen) return; const g=window._wbGap; window._wbGap=0; evPush(()=>{ window.__evAt=Date.now();
+  openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Velkommen tilbake!</h3><p style="margin:0">«Det er ${g} dager siden sist. Rosene har ventet på deg, og hagen er akkurat der du forlot den. Ingenting er tapt. Ett vers om gangen, så er vi i gang igjen.»</p></div></div><button class="btn" id="wbOk">Bismillāh</button>`);
+  $('wbOk').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); },300); }; },'welcomeback'); },3000);
 setInterval(()=>{ if(!window.JABAL||!R2||S.midBackup||S.active||!jt().d0end||jDay()<4||S.dayDone!==dayStr()) return; evPush(()=>{ if(S.midBackup) return; S.midBackup=1; save(); window.__evAt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">⛰️ FRA IBRAHIM</p><h3>Halvveis i testuka!</h3><p>Du har holdt på i ${jDay()} dager. Ta en sikkerhetskopi av fremgangen din nå, så mister du ingenting hvis noe skjer med telefonen eller nettleseren.</p><button class="btn" id="mbB">💾 Lagre fremgangen</button><button class="btn ghost" id="mbL">Senere</button>`);
   $('mbB').onclick=openBackup; $('mbL').onclick=closeSheet; },'midbackup'); },7000);
@@ -3166,7 +3172,7 @@ function ibScene(){ if($('ibScn')||jt().d0end) return; closeSheet();
   const next=l=>new Promise(r=>{ const b=$$('ibBtns'); b.innerHTML=`<button class="btn">${esc(l||'…')}</button>`; b.classList.add('on'); b.querySelector('button').onclick=()=>{ b.classList.remove('on'); b.innerHTML=''; r(); }; });
   const W=o=>sagePose('ibWs',Object.assign({x:96,y:650,s:2.3},o)); let ix=470;
   const I=o=>sagePose('ibIb',Object.assign({x:ix,y:652,s:2.3},o)); W({}); I({});
-  let party=false; const cheer=()=>{ const t0=performance.now(); (function f(n){ if(!party||!$$('ibIb')) return; const t=n-t0, j=Math.abs(Math.sin(t/260)); I({jy:-j*9,al:150+Math.sin(t/120)*14,ar:-150-Math.sin(t/120+1)*14,h:Math.sin(t/200)*6}); requestAnimationFrame(f); })(t0); };
+  let party=false; const cheer=()=>{ if(fxOff()){ I({al:150,ar:-150}); return; } const t0=performance.now(); (function f(n){ if(!party||!$$('ibIb')) return; const t=n-t0, j=Math.abs(Math.sin(t/260)); I({jy:-j*9,al:150+Math.sin(t/120)*14,ar:-150-Math.sin(t/120+1)*14,h:Math.sin(t/200)*6}); requestAnimationFrame(f); })(t0); };
   (async()=>{ await wait(700);
     cap(WNU(),'«Takk f …»'); W({ar:-40}); await wait(1500);
     snd.chime([659,784,988],.05);
@@ -3401,7 +3407,7 @@ function tourRect(st){
 function tourRun(steps,done,opt){ opt=opt||{}; if($('tour')) return; steps=steps.filter(st=>!st.if||st.if()); if(!steps.length) return done&&done();
   const d=document.createElement('div'); d.id='tour'; d.innerHTML='<div class="tspot" id="tSpot"></div>'+(opt.walk?`<svg id="tWalk" viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><g id="twS">${shepherdSvg(0,0)}</g><g id="twWG">${wiseFig('twW')}</g></svg>`:'')+'<div class="tcard" id="tCard"></div>'; document.body.appendChild(d);
   let wx=-60; const wPlace=()=>{ const S2=$('twS'); if(!S2) return; S2.setAttribute('transform',`translate(${wx+40} 652) scale(1.45)`); sagePose('twW',{x:wx,y:648,s:1.45}); }; wPlace();
-  const walk=(to,ms)=>new Promise(r=>{ const f0=wx, t0=performance.now(), S2=$('twS'); if(S2) S2.classList.add('twalk'); (function f(n){ const k=Math.min(1,(n-t0)/ms); wx=f0+(to-f0)*k; wPlace(); sagePose('twW',{x:wx,y:648,s:1.45,jy:-Math.abs(Math.sin(k*Math.PI*6))*2}); if(k<1) requestAnimationFrame(f); else { if(S2) S2.classList.remove('twalk'); r(); } })(t0); });
+  const walk=(to,ms)=>new Promise(r=>{ if(fxOff()) ms=Math.min(ms,250); const f0=wx, t0=performance.now(), S2=$('twS'); if(S2) S2.classList.add('twalk'); (function f(n){ const k=Math.min(1,(n-t0)/ms); wx=f0+(to-f0)*k; wPlace(); sagePose('twW',{x:wx,y:648,s:1.45,jy:-Math.abs(Math.sin(k*Math.PI*6))*2}); if(k<1) requestAnimationFrame(f); else { if(S2) S2.classList.remove('twalk'); r(); } })(t0); });
   const sv=$('scene'); let i=0;
   const unzoom=()=>{ sv.style.transform=''; };
   const show=async()=>{ const st=steps[i];
@@ -4420,7 +4426,8 @@ function applyThemes(){ const v=$('vSec'); let el=$('themeFx'); if(!el){ el=docu
   el.innerHTML=x; }
 /* ================= ANDROID / PLATFORM ================= */
 const IS_ANDROID=/Android/i.test(navigator.userAgent);
-const haptic=ms=>{ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} };
+let _tapXY=null; addEventListener('pointerdown',e=>{ _tapXY=[e.clientX,e.clientY,Date.now()]; },true);
+const haptic=ms=>{ try{ if(navigator.vibrate){ navigator.vibrate(ms); return; } }catch(e){} try{ if(!_tapXY||Date.now()-_tapXY[2]>1500) return; const g=document.createElement('div'); g.className='tapglow'; g.style.left=_tapXY[0]+'px'; g.style.top=_tapXY[1]+'px'; document.body.appendChild(g); setTimeout(()=>g.remove(),420); }catch(e){} };
 // Tilbake-knappen på Android: lukker ark, går fra en del til oversikten, og avslutter aldri en økt.
 function armBack(){ try{ history.pushState({rawdah:1},''); }catch(e){} }
 window.addEventListener('popstate',()=>{
@@ -4914,7 +4921,7 @@ if(R2&&S.rSeen==null){ S.rSeen=S.rihla||0; save(); }
 if(R2) setInterval(()=>{ if(!window.__ldPend&&S.introSeen&&S.tour0&&!S.active&&S.dayDone===dayStr()&&rihlaEarned()>(S.rihla||0)) checkRihla(); },5000);
 fetchSurahList().then(l=>{ surahMeta=surahMeta||l; if(!R2&&(S.rihla||0)>0&&!S.rihlaIntro&&S.introSeen){ S.rihlaIntro=1; save(); setTimeout(()=>{ if(!$('sheet').classList.contains('on')) openRihlaIntro(latestMon()); else S.rihlaIntro=0; },1500); } const before=S.rihla||0; if(rihlaEarned()>before&&S.introSeen) checkRihla(); }).catch(()=>{});
 if(!KAHWA&&!JABAL&&'serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__rawdah={suqScene,wordStep,CATS,setV:v=>{verses=v},openLearn,openWell,wellNudge,openHikma,openScholar,hikmaTick,HIKMA,showAway,dailyCheck,signTap,SIGNS,openNur,openGuide,showTitle,EGGS,eggTap,enoughToday,backupNudge,shortHTML,travTalk,lifeLayer,spin,openRihlaIntro,rihlaNext,openRihla,openPostcard,MONS,checkRihla,playChapter,openAlbum,weekly,snd,openShop,openBook,openBackup,receiveRose,giftRose,b64e,special,S,save,renderAll,enterQuad,toOverview,dayStr,addDays,openWord,openHifz,openMeg,get Q(){return Q;},get sess(){return sess;}};
+window.__rawdah={haptic,suqScene,wordStep,CATS,setV:v=>{verses=v},openLearn,openWell,wellNudge,openHikma,openScholar,hikmaTick,HIKMA,showAway,dailyCheck,signTap,SIGNS,openNur,openGuide,showTitle,EGGS,eggTap,enoughToday,backupNudge,shortHTML,travTalk,lifeLayer,spin,openRihlaIntro,rihlaNext,openRihla,openPostcard,MONS,checkRihla,playChapter,openAlbum,weekly,snd,openShop,openBook,openBackup,receiveRose,giftRose,b64e,special,S,save,renderAll,enterQuad,toOverview,dayStr,addDays,openWord,openHifz,openMeg,get Q(){return Q;},get sess(){return sess;}};
 }
 </script>
 </body>
