@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 29.11.2026 · f4f0190"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 29.11.2026 · ec572ff"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -505,6 +505,7 @@ body:has(#rumiScn) #items .wise{opacity:0}
 #tfScn{position:fixed;inset:0;z-index:119;background:#05040f;opacity:0;transition:opacity .6s}#tfScn.on{opacity:1}#tfScn svg{position:absolute;inset:0;width:100%;height:100%}.trock{transform-box:fill-box;transform-origin:50% 100%;animation:trock 2.2s ease-in-out infinite alternate}@keyframes trock{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .rz.droop>g{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(24deg);filter:saturate(.45) brightness(.8)}
 :is(body:has(#fnScn),body:has(#egScn),body:has(#ibScn),body:has(#suqScn)) :is(#taskPill,#bellBtn,#noteBtn,#kahwaBtn,#jabalBtn,#hikmaPill){display:none!important}
+body:has(#sheet.on) #noteBtn,body:has(#tour) #noteBtn{display:none!important}
 #lanterns.adhlit .lantern .lg{filter:drop-shadow(0 0 6px #ffd27a) brightness(1.25)}
 #ibScn{position:fixed;inset:0;z-index:117;background:linear-gradient(rgba(20,14,40,.25),rgba(8,6,20,.6));opacity:0;transition:opacity .5s}#ibScn.on{opacity:1}#ibScn svg{position:absolute;inset:0;width:100%;height:100%}body.noq #noteBtn{display:none!important}
 #egScn{position:fixed;inset:0;z-index:117;background:linear-gradient(rgba(40,24,10,.35),rgba(10,6,4,.7));opacity:0;transition:opacity .5s}#egScn.on{opacity:1}#egScn svg{position:absolute;inset:0;width:100%;height:100%}
@@ -2969,7 +2970,7 @@ const SUQL=[
  {k:'Bukhari 2048',no:'Da ʿAbd ar-Raḥmān ibn ʿAwf kom til Medina, tilbød Saʿd ibn ar-Rabīʿ ham halvparten av alt han eide. ʿAbd ar-Raḥmān takket nei og spurte bare: «Finnes det et marked her?» Han startet med litt smør og tørket melk, og ble en av de rikeste i Medina.',say:'Han ba ikke om gaver. Han ba om et marked. Det er det fineste spørsmålet en kjøpmann kan stille.'},
  {k:'Bukhari 2079',no:'«Kjøper og selger kan angre så lenge de ikke har skilt lag. Er de ærlige og forteller om feil og fordeler ved varen, blir handelen velsignet. Skjuler de noe og lyver, forsvinner velsignelsen.»',say:'Derfor sier jeg alltid hva som er galt med varen før jeg sier hva den koster.'}];
 const FRIL={k:'Koranen 62:9–10',ar:'يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ ۚ … فَإِذَا قُضِيَتِ الصَّلَاةُ فَانتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِن فَضْلِ اللَّهِ',no:'Dere som tror: Når det kalles til bønn på fredagen, skynd dere til Allahs ihukommelse og la handelen ligge … Når bønnen er over, spre dere i landet og søk Allahs gavmildhet.',ref:'62:9-10',say:'På fredager stenger jeg boden når adhān lyder. Etter bønnen åpner jeg igjen, og da har jeg alltid noe ekstra.'};
-function suqScene(first){ if($('suqScn')) return; const i=first?0:(dayDiff('2026-01-01',dayStr())%SUQL.length+SUQL.length)%SUQL.length, L=(!first&&SUQX()&&new Date().getDay()===5)?FRIL:SUQL[i];
+function suqScene(first){ if($('suqScn')) return; window._sqOpen=0; const i=first?0:(dayDiff('2026-01-01',dayStr())%SUQL.length+SUQL.length)%SUQL.length, L=(!first&&SUQX()&&new Date().getDay()===5)?FRIL:SUQL[i];
   const d=document.createElement('div'); d.id='suqScn';
   const jars=[[52,330,'#a8452f'],[78,326,'#c08a3e'],[104,332,'#2f5a7a'],[290,328,'#d9a441'],[316,332,'#8a5a2a'],[342,326,'#6a2a6a']].map(([x,y,c],k)=>`<g transform="translate(${x} ${y})"><g class="sjar" data-j="${k}"><path d="M-9 0 Q-12 -14 -6 -20 V-26 H6 V-20 Q12 -14 9 0Z" fill="${c}" stroke="#1a1030" stroke-width="1.4"/><rect x="-7" y="-29" width="14" height="4" rx="1" fill="#e9dcc0" stroke="#1a1030"/></g></g>`).join('');
   d.innerHTML=`<svg viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice" class="suqsv">
@@ -3025,8 +3026,8 @@ function suqExtras(say,close){ const box=$('sqX'); if(!box) return; const t=dayS
   if(new Date().getDay()===5&&Q.fri!==t){ B.push(['🕌','Fredagsboden',fri]); }
   if(Q.ord){ const o=Q.ord; B.push(['📜',`Bestilling: ${o.n} ${GOODS[o.k].name.toLowerCase()} til ${o.w}${(S.goods[o.k]||0)>=o.n?' · lever nå':` · du har ${S.goods[o.k]||0}`}`,deliver]); }
   else if(restored('beite')&&Q.offer!==t) B.push(['📜','En kunde har en bestilling',offer]);
-  box.innerHTML=B.map((b,k)=>`<button class="btn ghost" data-x="${k}" style="text-align:left">${b[0]} ${esc(b[1])}</button>`).join('');
-  box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>B[+b.dataset.x][2]());
+  const list=()=>{ box.innerHTML=B.map((b,k)=>`<button class="btn ghost" data-x="${k}" style="text-align:left">${b[0]} ${esc(b[1])}</button>`).join(''); box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>B[+b.dataset.x][2]()); };
+  if(B.length>1&&!window._sqOpen){ box.innerHTML=`<button class="btn ghost" id="sqMore" style="border-color:rgba(231,194,107,.7)">✨ Hva skjer i suqen i dag? (${B.length})</button>`; $('sqMore').onclick=()=>{ window._sqOpen=1; list(); }; } else list();
   const re=()=>setTimeout(()=>suqExtras(say,close),60);
   function needy(N){ const has=Object.keys(GOODS).filter(k=>S.goods[k]>0), k=S.goods[N.k]>0?N.k:has[0];
     say(`<div style="display:flex;gap:10px;align-items:flex-start">${miniFig(N.c,/Umm|Ḥalīma/.test(N.w))}<div class="sqsay" style="flex:1"><b>${esc(N.w)}</b>, ${esc(N.d)}: «${esc(N.l)}»</div></div>`);
@@ -3104,6 +3105,9 @@ function openAdhkar(w,short){ w=w||adhNow(); let i=0, c=0; const L=short?ADHK.sl
     openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${w==='m'?'☀️ MORGEN':'🌙 KVELD'}</p><h3>Bārakallāhu fīk</h3><p>${w==='m'?'Dagen er begynt med Allahs navn. Se på rosene dine i dag, det ligger dugg på dem.':'Kvelden er lagt i Allahs hender. Lyktene i Rosehagen lyser for deg i kveld.'}</p><button class="btn" id="adOk">Til hagen</button>`);
     $('adOk').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); },300); }; };
   draw(); }
+setInterval(()=>{ if(!window.JABAL||!R2||S.midBackup||S.active||!jt().d0end||jDay()<4||S.dayDone!==dayStr()) return; evPush(()=>{ if(S.midBackup) return; S.midBackup=1; save(); window.__evAt=Date.now();
+  openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">⛰️ FRA IBRAHIM</p><h3>Halvveis i testuka!</h3><p>Du har holdt på i ${jDay()} dager. Ta en sikkerhetskopi av fremgangen din nå, så mister du ingenting hvis noe skjer med telefonen eller nettleseren.</p><button class="btn" id="mbB">💾 Lagre fremgangen</button><button class="btn ghost" id="mbL">Senere</button>`);
+  $('mbB').onclick=openBackup; $('mbL').onclick=closeSheet; },'midbackup'); },7000);
 setInterval(()=>{ if(!NOXE()||S.adhIntro||!S.tour0||S.active||!(window.JABAL&&jt().d0end)||jDay()<2) return; evPush(()=>{ if(S.adhIntro) return; S.adhIntro=1; save(); window.__evAt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Morgen og kveld</h3><p style="margin:0">«Visste du at Profeten ﷺ hadde ord han sa hver morgen og hver kveld? Jeg har skrevet dem ned for deg under Velvære. Ingen poeng, ingen plikt. Bare for deg og Allah.»</p></div></div><button class="btn" id="aiGo">Vis meg</button><button class="btn ghost" id="aiL">Senere</button>`);
   $('aiGo').onclick=()=>openAdhkar(adhNow()); $('aiL').onclick=closeSheet; },'adhintro'); },6000);
@@ -3312,6 +3316,7 @@ function towerInfo(){ const n=SIGNS.filter(g=>!g.fri&&(S.signs||{})[g.id]).lengt
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">LYSETS TÅRN · I SKYGGEN</p><h3>Tårnet sover</h3><div class="card mod">${wiseIcon()}<div style="flex:1"><p style="margin:0;font-style:italic">«Hver gang du finner et av tegnene fra Koranens fortellinger, letter skyggen litt. En dag skal lyset tennes her igjen, in shā' Allāh.»</p><p style="margin:6px 0 0;font-size:12px;color:var(--gold2)">– vismannen</p></div></div><p>Tegn funnet: <b style="color:var(--gold2)">${n}</b>. Tegnene dukker opp her i tårnhagen når vismannen har sett dem.</p><p style="font-size:12.5px;color:var(--muted)">🚧 Lysets tårn er under arbeid og åpner i en senere versjon.</p><button class="btn" id="tiOk">Fint</button>`); $('tiOk').onclick=closeSheet; }
 function r2Layer(q){ if(!R2||S.active) return ''; let h='';
   if(q==='roser'){ droopPick(); h+=postLayer(q); const vb=(S.bouquets||[]).length; if(vb) h+=`<g transform="translate(238 566)">${Array.from({length:Math.min(vb,6)},(_,k)=>`<g transform="translate(${k*11} 0)"><path d="M-4 0 Q-6 -8 -3 -12 H3 Q6 -8 4 0Z" fill="#c9962e" stroke="#7a5a20" stroke-width=".6"/><circle cx="0" cy="-14" r="3.4" fill="#d9475e"/></g>`).join('')}</g>`; }
+  if(q==='beite'&&S.tour0) h+=`<g onclick="event.stopPropagation();hzTap('suq')" style="cursor:pointer" transform="translate(196 512)"><path d="M0 0 V-34" stroke="#5a3a1e" stroke-width="3"/><path d="M-26 -44 H18 L26 -36 L18 -28 H-26Z" fill="#8a5a2a" stroke="#3a2414" stroke-width="1.4"/><text x="-2" y="-32.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffe6a6">Suqen</text><rect x="-32" y="-50" width="64" height="54" fill="transparent"/></g>`;
   if(q==='beite'){ animalPick(); const A=S.animal; if(A&&!A.done&&restored('beite')){ const E=ANIMAL_EV[A.e]; h+=`<g onclick="event.stopPropagation();animalTap()" style="cursor:pointer" transform="translate(300 650)">${E.t==='kalv'?cowSvg(0,0,.8,1):sheepSvg(0,0,.8,1)}<g transform="translate(6 -40)"><circle r="10" fill="#e7c26b"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#2a1a06">!</text></g><rect x="-40" y="-50" width="80" height="70" fill="transparent"/></g>`; } }
   if(q==='frukt'&&restored('frukt')&&S.seeds>0&&S.fruit.length<12) h+=`<g onclick="event.stopPropagation();seedTap()" style="cursor:pointer" transform="translate(195 700)"><ellipse rx="22" ry="6" fill="#4a3424"/><circle cx="-4" cy="-3" r="3" fill="#c9962e"/><circle cx="4" cy="-4" r="2.6" fill="#c9962e"/><rect x="-40" y="-30" width="80" height="44" fill="transparent"/></g>`;
   return h; }
@@ -4891,7 +4896,8 @@ function installGate(){ const IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)|
   <button id="igGo" class="btn ghost" style="width:100%;margin-top:12px">Fortsett i nettleseren likevel</button></div>`;
   document.body.appendChild(d);
   const go=()=>{ S.instGate=1; save(); d.remove(); playIntro(); };
-  $('igGo').onclick=go; const ib=$('igInst'); if(ib) ib.onclick=async()=>{ try{ installEvt.prompt(); await installEvt.userChoice; }catch(e){} installEvt=null; }; }
+  $('igGo').onclick=()=>{ if(!IOS||window.navigator.standalone) return go(); const b=$('igGo'); if(b.dataset.c) return go(); b.dataset.c=1; b.textContent='Ja, fortsett likevel'; const w=document.createElement('p'); w.style.cssText='font-size:14px;line-height:1.5;margin:10px 2px;color:#ffd9a0'; w.innerHTML='⚠️ I Safari kan fremgangen din bli slettet hvis du ikke åpner siden på en uke. På hjemskjermen er den trygg. Vil du fortsette i nettleseren likevel?'; b.before(w); };
+  const ib=$('igInst'); if(ib) ib.onclick=async()=>{ try{ installEvt.prompt(); await installEvt.userChoice; }catch(e){} installEvt=null; }; }
 if(!S.introSeen){ if(!isStandalone()&&!S.instGate) installGate(); else playIntro(); }
 if(S.active){ abandonCheck(); if(S.active) openSession(); }
 const QS=new URLSearchParams(location.search);
