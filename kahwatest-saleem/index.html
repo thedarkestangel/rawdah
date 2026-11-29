@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.KAHWA={"name": "saleem", "who": "Saleem", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "resetv": 2, "kskip": ["basar"], "kfinal": true, "build": "bygg 29.11.2026 · 90913a9"};(function(){var k="rawdah_resetv_saleem",v="2";if(localStorage.getItem(k)!==v){["rawdah_kahwa_saleem","kahwa_saleem_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("kahwa_saleem_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.KAHWA={"name": "saleem", "who": "Saleem", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "resetv": 2, "kskip": ["basar"], "kfinal": true, "build": "bygg 29.11.2026 · eb443bc"};(function(){var k="rawdah_resetv_saleem",v="2";if(localStorage.getItem(k)!==v){["rawdah_kahwa_saleem","kahwa_saleem_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("kahwa_saleem_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2661,7 +2661,7 @@ function finish(refl){
     if(flockN()<farmCap()){ if(Math.random()<.25){ addYoung('kalv'); logEvent('En kalv er født på beitet.'); msgs.push('en kalv er født'); } else { addYoung('lam'); logEvent('Et lam er født på beitet.'); msgs.push('et lam er født'); } } else msgs.push('beitet er fullt: bygg gjerde eller stall for å få plass til flere'); }
   if(restored('frukt')){ if(!doneToday()){ const g=S.fruit.filter(t=>t.h==='ok'&&t.st<3); if(g.length) rnd(g).st++; }
     if(!S.fruit.length||(S.vs-AT.frukt)%4===0){ if(S.fruit.length<12&&a.kind!=='hifz'){ const type=FRUITS[S.fruit.length%FRUITS.length]; S.fruit.push({type,st:1,h:'ok'}); msgs.push(`et ${FRUITNAME[type].toLowerCase()} er plantet`);} } }
-  if(JABAL&&!doneToday()){ const d=jDay()+1; if(d===3&&new Date().getDay()!==5) jPush('teaser'); if(d===4&&!jt().baytOpen) jPush('teaser'); if((d===5||d===7)&&TSCH().length>=(d===5?2:3)){ jt().av=Math.max(jt().av||1,d===5?2:3); jPush('lys'); } if(d===7){ jt().freeze=S.vs; if(!R2) jPush('finale'); } }
+  if(JABAL&&!doneToday()){ const d=jDay()+1; if(d===3&&new Date().getDay()!==5) jPush('teaser'); if(d===4&&!jt().baytOpen) jPush('teaser'); if((d===5||d===7)&&TSCH().length>=(d===5?2:3)){ jt().av=Math.max(jt().av||1,d===5?2:3); jPush('lys'); } if(d===7){ jt().freeze=S.vs; if(!R2) jPush('finale'); } if(R2&&NOXE()&&d>=3&&!S.adhIntro) jPush('adh'); }
   kMark('okt'); if(KAHWA){ if(S.vs===1){ kt().q=(kt().q||[]).concat(['okt','apne']); save(); } }
   markDone(); endSessionUI(); updateGates(); setTimeout(dayCheck,6000);
   const rw=a._gain&&a.kind!=='hifz';
@@ -3121,9 +3121,9 @@ setInterval(()=>{ if(!window._wbGap||S.active||!S.introSeen) return; const g=win
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Velkommen tilbake!</h3><p style="margin:0">«Det er ${g} dager siden sist. Rosene har ventet på deg, og hagen er akkurat der du forlot den. Ingenting er tapt. Ett vers om gangen, så er vi i gang igjen.»</p></div></div><button class="btn" id="wbOk">Bismillāh</button>`);
   $('wbOk').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); },300); }; },'welcomeback'); },3000);
 setInterval(()=>{ if(window.JABAL&&R2&&S.tour0&&!S.active&&(jt().q||[]).length) evPush(()=>{ if((jt().q||[]).length) jQueue(true); },'jq'); },3000);
-setInterval(()=>{ if(!NOXE()||S.adhIntro||!S.tour0||S.active||!(window.JABAL&&jt().d0end)||jDay()<2) return; evPush(()=>{ if(S.adhIntro) return; S.adhIntro=1; save(); window.__evAt=Date.now();
+function adhIntroCard(){ if(S.adhIntro) return; S.adhIntro=1; save(); window.__evAt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Morgen og kveld</h3><p style="margin:0">«Visste du at Profeten ﷺ hadde ord han sa hver morgen og hver kveld? Jeg har skrevet dem ned for deg under Velvære. Ingen poeng, ingen plikt. Bare for deg og Allah.»</p></div></div><button class="btn" id="aiGo">Vis meg</button><button class="btn ghost" id="aiL">Senere</button>`);
-  $('aiGo').onclick=()=>openAdhkar(adhNow()); $('aiL').onclick=closeSheet; },'adhintro'); },6000);
+  $('aiGo').onclick=()=>openAdhkar(adhNow()); $('aiL').onclick=closeSheet; }
 /* noxp: fuglen som mistet ungene sine (Abū Dāwūd 2675) */
 function hmBird(sc,col){ return `<g transform="scale(${sc})"><path d="M-9 -2 Q-14 -10 -6 -12 L6 -10 Q12 -8 13 -2 Q8 4 -2 4 Q-8 3 -9 -2Z" fill="${col||'#8a5a3a'}"/><path d="M-6 -6 Q2 -2 10 -5 Q4 2 -4 2Z" fill="#c0553a"/><circle cx="9" cy="-8" r="5" fill="${col||'#8a5a3a'}"/><path d="M13 -9 l5 1.4 l-5 1.2Z" fill="#e0b04a"/><path d="M-9 -3 l-8 -3 l2 5Z" fill="#5a3a26"/><path d="M-1 3 v5 M3 3 v5" stroke="#3a2618" stroke-width="1.2"/><g class="hmw"><path d="M-4 -9 Q-2 -20 6 -16 Q4 -10 -1 -8Z" fill="#6a4228"/></g></g>`; }
 function hmLayer(q){ if(!NOXE()||q!=='roser'||S.active) return '';
@@ -3478,7 +3478,7 @@ function stageBusy(ignoreToast){ return sheetBusy()||!!$('prolog')||$('intro').c
 const EVQ=[]; function evGap(){ return (S.vs||0)<=1?40000:20000; }
 function evPush(fn,key){ if(!R2) return fn(); if(key&&EVQ.some(e=>e.k===key)) return; EVQ.push({fn,k:key}); }
 function evFree(){ return !S.active&&!stageBusy()&&!$('sheet').classList.contains('on')&&!$('tour')&&!document.querySelector('.hletter')&&Date.now()-(window.__busyAt||0)>evGap()&&Date.now()-(window.__evAt||0)>evGap(); }
-setInterval(()=>{ if(!EVQ.length||!evFree()) return; window.__evAt=Date.now(); const e=EVQ.shift(); try{ e.fn(); }catch(x){} },1000);
+setInterval(()=>{ if(!EVQ.length||!evFree()) return; const e=EVQ.shift(); if((e.k==='daydone'||e.k==='letterday')&&(e.d||0)<8&&(EVQ.some(x=>x.k!=='daydone'&&x.k!=='letterday')||(window.JABAL&&S.tour0&&(jt().q||[]).length))){ e.d=(e.d||0)+1; EVQ.push(e); return; } window.__evAt=Date.now(); try{ e.fn(); }catch(x){} },1000);
 let _calm=0; setInterval(()=>{ if(stageBusy()){ _calm=0; window.__busyAt=Date.now(); return; } if(!_calm){ _calm=Date.now(); return; } const q=Date.now()-_calm;
   if(SQ.length&&q>=3000){ _calm=0; sqNext(); return; } if(TQ.length&&q>=900&&!SQ.length){ _calm=0; const [a,b]=TQ.shift(); toast(a,b,true); } },250);
 function inboxLog(html){ const t=document.createElement('div'); t.innerHTML=html; const h=t.querySelector('h3'); if(!h) return null; const k=t.querySelector('p'); t.querySelectorAll('button,.qrow:empty').forEach(b=>b.remove());
@@ -3517,7 +3517,7 @@ function selfTap(e){ haptic(8); ensureTasks(); const L=(S.tasks.list||[]).filter
 /* Alt er gjort i dag: ta vare på deg selv */
 function dayAllDone(){ ensureTasks(); return doneToday()&&S.tasks.list.length&&S.tasks.list.every(t=>t.prog>=t.goal); }
 function dayCheck(){ if(S.dayDone===dayStr()||!dayAllDone()) return; S.dayDone=dayStr(); save();
-  if(R2&&window.JABAL&&jt().d0end&&(rihlaEarned()>(S.rihla||0)||finDue())){ window.__ldPend=1; return setTimeout(letterDay,3200); }
+  if(R2&&window.JABAL&&jt().d0end&&(rihlaEarned()>(S.rihla||0)||finDue())){ window.__ldPend=1; return setTimeout(()=>evPush(letterDay,'letterday'),3200); }
   setTimeout(()=>{ if(R2&&!(window.JABAL&&!jt().d0end)) evPush(()=>dayDone(false),'daydone'); else dayDone(false); },4200); }
 function d0Call(){ window.__lt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Kom til hagen</h3><p style="margin:0">«Du har gjort alt for i dag, mashallah. Men før du går: kom til Rosehagen. Det er noe jeg må vise deg.»</p></div></div><button class="btn" id="d0Go">Ta meg til hagen</button>`);
@@ -4783,7 +4783,7 @@ function jCaveNudge(){ if(!JABAL||S.active||(S.signs||{}).hund) return false; co
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">VISMANNEN</p><h3>${t}</h3><p style="font-style:italic">${x}</p><p style="font-size:12px;color:var(--gold2);margin-top:0">${esc(keeper())}</p>${wd===4?'':'<button class="btn" id="cvGo">Gå til Beitet</button>'}<button class="btn ghost" id="cvOk">${wd===4?'In shā\' Allāh':'Senere'}</button>`);
   if($('cvGo')) $('cvGo').onclick=()=>{ closeSheet(); setTimeout(()=>enterQuad(bi),50); }; $('cvOk').onclick=closeSheet; return true; }
 function jQueue(fromEv){ if(!JABAL) return false; if(!jt().welcome){ if(!S.introSeen||(R2&&!S.tour0&&!$('intro').classList.contains('on'))) return false; jWelcome(); return true; } if(R2&&!S.tour0) return false; if(R2&&(jt().q||[]).length&&!fromEv) return false; if(R2&&(jt().q||[]).length) window.__evAt=Date.now(); const q=jt().q||[]; if(!q.length) return jCaveNudge(); const k=q.shift(); jt().q=q; save();
-  setTimeout(()=>({teaser:jTeaser,finale:jFinale,lys:jLys})[k]&&({teaser:jTeaser,finale:jFinale,lys:jLys})[k](),500); return true; }
+  const JQ={teaser:jTeaser,finale:jFinale,lys:jLys,adh:adhIntroCard}; setTimeout(()=>JQ[k]&&JQ[k](),500); return true; }
 function jLys(){ const n=SCH[TSCH()[tAvail()-1]]; openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">VISMANNEN</p><h3>Det lyser i huset igjen …</h3><div class="card mod">${wiseIcon()}<div style="flex:1"><p style="margin:0;font-style:italic">«I natt så jeg lys i et nytt vindu i huset i tåka. Noen har kommet. Skal vi gå og se?»</p><p style="margin:6px 0 0;font-size:12px;color:var(--gold2)">– vismannen</p></div></div><button class="btn" id="jlGo">Ja, vi går</button><button class="btn ghost" id="jlL">Senere</button>`); $('jlGo').onclick=()=>{ closeSheet(); (R2?goBayt():(toOverview(), setTimeout(()=>openHikma(),600))); }; $('jlL').onclick=()=>{ closeSheet(); toast(HZTXT(),3600); }; }
 function updJabalBtn(){ const b=$('jabalBtn'); if(!b||!JABAL) return; b.style.display=S.active?'none':''; const d=Math.min(jDay(),7); b.innerHTML=`⛰️ Dag ${d}/7${d>=7?' ✓':''}`; const dv=$('devBtn'); if(dv) dv.style.display=JABAL.dev&&!S.active?'':'none'; }
 function jWelcome(){ jt().welcome=1; save();
@@ -4842,7 +4842,7 @@ function openDev(){ const st=`Spilldag: ${jDay()} · økter: ${S.vs} · nur: ${S
     if(k==='d1') return jJump(1); if(k==='d3') return jJump(3); if(k==='fre'){ const d=new Date().getDay(); return jJump(((5-d)+7)%7||7); }
     if(k==='short'){ S.devShort=!S.devShort; save(); return openDev(); }
     if(k==='done'||k==='day'){ if(k==='day'){ save(); localStorage.setItem('jabal_'+JABAL.name+'_off',jOff()+1); localStorage.setItem('jabal_'+JABAL.name+'_auto','1'); return location.reload(); } return devComplete(); }
-    if(k==='hint'){ closeSheet(); setTimeout(()=>signHint(false),400); return; } if(k==='teaser') return jTeaser(); if(k==='bayt'){ jt().baytOpen=1; save(); return kBayt(0); } if(k==='finale') return jFinale(); if(k==='welcome') return jWelcome(); if(k==='remind') return jRemind();
+    if(k==='hint'){ closeSheet(); setTimeout(()=>signHint(false),400); return; } if(k==='teaser') return jTeaser(); if(k==='adh') return adhIntroCard(); if(k==='bayt'){ jt().baytOpen=1; save(); return kBayt(0); } if(k==='finale') return jFinale(); if(k==='welcome') return jWelcome(); if(k==='remind') return jRemind();
     if(k==='all'){ S.settings.allOpen=true; jt().baytOpen=1; save(); renderAll(); toast('Alt er låst opp'); return openDev(); }
     if(k==='nur'){ S.nur+=1000; save(); renderTop(); return openDev(); } if(k==='sex'){ S.settings.gender=isF()?'m':'f'; save(); renderAll(); return openDev(); }
     if(k==='rihla'){ jt().allR=1; save(); closeSheet(); setTimeout(checkRihla,300); return; }
