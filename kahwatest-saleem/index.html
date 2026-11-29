@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.KAHWA={"name": "saleem", "who": "Saleem", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "resetv": 2, "kskip": ["basar"], "kfinal": true, "build": "bygg 29.11.2026 · eb443bc"};(function(){var k="rawdah_resetv_saleem",v="2";if(localStorage.getItem(k)!==v){["rawdah_kahwa_saleem","kahwa_saleem_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("kahwa_saleem_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.KAHWA={"name": "saleem", "who": "Saleem", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "resetv": 2, "kskip": ["basar"], "kfinal": true, "build": "bygg 29.11.2026 · 0168fd5"};(function(){var k="rawdah_resetv_saleem",v="2";if(localStorage.getItem(k)!==v){["rawdah_kahwa_saleem","kahwa_saleem_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("kahwa_saleem_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1488,7 +1488,7 @@ function signHint(first){ if(S.active) return false; if(KAHWA&&SIGNS.filter(g=>!
   S.signRev=S.signRev||{}; S.signRev[g.id]=dayStr(); S.signNext=addDays(dayStr(),2+Math.floor(Math.random()*3)); save(); snd.chime([440,554,659],.05); haptic(10);
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">VISMANNEN</p><h3>${first?'Før du går …':'Oi, jeg fant noe!'}</h3><p>${first?`Ta en ekstra titt i ${esc(qn)}. Noe glimter der som ikke var der i går.`:`Det glimter noe i ${esc(qn)}. Vil du se hva det er?`}</p><p style="font-size:13px;color:var(--muted)">Tegnene fra Koranens fortellinger samles i boka di, under «Tegn».</p><button class="btn" id="shGo">Ja, vis meg</button><button class="btn ghost" id="shLater">Senere</button>`);
   $('shGo').onclick=()=>{ closeSheet(); enterQuad(QUADS.findIndex(q=>q.id===g.q)); }; $('shLater').onclick=closeSheet; return true; }
-function maybeSignHint(){ if(!doneToday()) return; if(JABAL){ const d=jDay(), rev=SIGNS.filter(g=>!g.fri&&!g.bonus&&(S.signRev||{})[g.id]).length; if(![1,4,6].includes(d)||rev>=3||jt()['h'+d]) return; jt()['h'+d]=1; save(); return signHint(rev===0); } if(KAHWA) S.signNext=null; const first=!Object.keys(S.signRev||{}).length&&!Object.keys(S.signs||{}).filter(k=>k!=='hund'&&k!=='duer').length; if(!first&&S.signNext&&dayStr()<S.signNext) return; if(!first&&!S.signNext){ S.signNext=dayStr(); }
+function maybeSignHint(){ if(!doneToday()) return; if(JABAL){ const d=jDay(), rev=SIGNS.filter(g=>!g.fri&&!g.bonus&&(S.signRev||{})[g.id]).length; if(!(R2?[2,4,6]:[1,4,6]).includes(d)||rev>=3||jt()['h'+d]) return; jt()['h'+d]=1; save(); return signHint(rev===0); } if(KAHWA) S.signNext=null; const first=!Object.keys(S.signRev||{}).length&&!Object.keys(S.signs||{}).filter(k=>k!=='hund'&&k!=='duer').length; if(!first&&S.signNext&&dayStr()<S.signNext) return; if(!first&&!S.signNext){ S.signNext=dayStr(); }
   if(!first&&dayStr()<S.signNext) return; if(R2) return evPush(()=>signHint(first),'hint'); signHint(first); }
 function kahfTap(g){ kMark('fre'); const fallback=JABAL&&!isFri(); S.signs=S.signs||{}; const first=!S.signs[g.id]; S.signs[g.id]=dayStr(); save(); snd.chime(first?[523,659,784,1047]:[523,659],.06); haptic(first?[15,30,15]:8);
   const n=Object.keys(S.signs).length, asked=(S.kahf||{})[dayStr()];
@@ -3170,7 +3170,7 @@ function bqEnd(){ const L=(_bq||[]).filter(x=>!/^Rydd|Rydd /.test(x.l||'')); _bq
 /* ================= JABAL: AVSLUTNINGEN PÅ DAG 0 – Ibrahim kommer løpende (finnes ikke i den ekte appen) ================= */
 const DURAG=`<path d="M-6.3 .5 Q-7 -7.8 0 -8.2 Q7 -7.8 6.3 .5 Q3 -2.6 0 -2.8 Q-3 -2.6 -6.3 .5Z" fill="#1d1f33" stroke="rgba(0,0,0,.3)" stroke-width=".5"/><path d="M-6 -1 Q0 -3.4 6 -1" stroke="#33365a" stroke-width="1.4" fill="none"/><path d="M5.6 -.6 Q10 3 8.6 10 M5.2 .4 Q8 5 6 11" stroke="#1d1f33" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
 function ibFig(id){ return sageSvg(id,'#f6f3ec','#d8d2c4','#3a2416',['#17100c',3.5],DURAG); }
-function ibScene(){ if($('ibScn')||jt().d0end) return; closeSheet();
+function ibScene(){ if($('ibScn')||jt().d0end) return; window._ibRun=1; closeSheet();
   const d=document.createElement('div'); d.id='ibScn';
   d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><g id="ibW">${wiseFig('ibWs')}</g><g id="ibY" transform="translate(196 652) scale(1.9)">${shepherdSvg(0,0).replace('class="walk"','')}</g><g id="ibI">${ibFig('ibIb')}</g><g id="ibQ" opacity="0"><circle r="15" fill="#e7c26b" stroke="#fff3cf" stroke-width="2"/><text y="7" text-anchor="middle" font-size="21" font-weight="800" fill="#2a1a06">?</text></g><g id="ibH" opacity="0">${hudArt()}</g></svg><div class="bsCap" id="ibCap"></div><div class="bsBtns" id="ibBtns"></div>`;
   document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
@@ -3519,7 +3519,7 @@ function dayAllDone(){ ensureTasks(); return doneToday()&&S.tasks.list.length&&S
 function dayCheck(){ if(S.dayDone===dayStr()||!dayAllDone()) return; S.dayDone=dayStr(); save();
   if(R2&&window.JABAL&&jt().d0end&&(rihlaEarned()>(S.rihla||0)||finDue())){ window.__ldPend=1; return setTimeout(()=>evPush(letterDay,'letterday'),3200); }
   setTimeout(()=>{ if(R2&&!(window.JABAL&&!jt().d0end)) evPush(()=>dayDone(false),'daydone'); else dayDone(false); },4200); }
-function d0Call(){ window.__lt=Date.now();
+function d0Call(){ if(window._ibRun||$('ibScn')||jt().d0end) return; window.__lt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Kom til hagen</h3><p style="margin:0">«Du har gjort alt for i dag, mashallah. Men før du går: kom til Rosehagen. Det er noe jeg må vise deg.»</p></div></div><button class="btn" id="d0Go">Ta meg til hagen</button>`);
   $('d0Go').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); setTimeout(()=>{ if(!S.starNudge&&document.querySelector('#beacons .bstar')) starNudge(); else comeBackTomorrow(); },900); },400); }; }
 function finDue(){ return !!(window.JABAL&&R2&&jDay()>=7&&!jt().finale); }
