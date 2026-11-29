@@ -2333,9 +2333,9 @@ function makeTasksR2(){ const L=[{id:'vers',text:'Les og bygg dagens vers',goal:
   droopPick(); if(S.droop&&S.droop.i>=0) P.push({id:'rose',text:'Få en rose til å rette seg opp',goal:1});
   if(restored('frukt')&&S.fruit.some(t=>t.st>=3&&t.h==='ok')) P.push({id:'host',text:'Høst et modent tre',goal:1});
   if(restored('frukt')&&S.seeds>0&&S.fruit.length<12) P.push({id:'seed',text:'Så et frø i Frukthagen',goal:1});
-  if(SUQX()&&unl('basar')&&jt().d0end){ if(goodsVal()>0) P.push({id:'gi',text:'Gi noe til den som venter ved porten i suqen',goal:1}); P.push({id:'suq',text:'Besøk suqen og hør kjøpmannens fortelling',goal:1}); }
+  if(SUQX()&&unl('basar')&&jt().d0end){ const M=suqMission(); if(M&&!M.done) P.push({id:'suqo',text:'Dagens oppdrag i suqen: '+M.short,goal:1}); }
   if(!P.length) P.push({id:'vis',text:'Trykk på vismannen og hør hva han sier',goal:1},{id:'lytt',text:'Hør dagens vers en gang til',goal:1});
-  const prio=['dyr','gi','rose','host','seed','suq','rydd','ord','vis','lytt']; P.sort((a,b)=>prio.indexOf(a.id)-prio.indexOf(b.id));
+  const prio=['dyr','suqo','rose','host','seed','rydd','ord','vis','lytt']; P.sort((a,b)=>prio.indexOf(a.id)-prio.indexOf(b.id));
   L.push(P[Math.random()<.7?0:Math.floor(Math.random()*P.length)]); return L.map(x=>Object.assign({},x,{prog:0})); }
 function makeTasks(){ if(R2) return makeTasksR2(); const L=[{id:'vers',text:'Les og bygg dagens vers',goal:1,core:1}], c=cleanCap();
   if(c) L.push({id:'rydd',text:c>=3?'Rydd 3 ting i hagen':`Rydd ${c} ting i hagen`,goal:Math.min(3,c)});
@@ -3007,7 +3007,7 @@ function suqScene(first){ if($('suqScn')) return; window._sqOpen=0; const i=firs
   $('sqTrade').onclick=()=>{ close(); setTimeout(()=>openShop('gard'),380); };
   $('sqGive').onclick=()=>{ close(); setTimeout(()=>openShop('marked'),380); };
   $('sqBye').onclick=()=>{ close(); toast('Fī amānillāh!',1800); };
-  if(SUQX()){ taskHit('suq'); setTimeout(()=>suqExtras(say,close),first?11000:3200); }
+  if(SUQX()){ ['sqGive','sqPlay'].forEach(k=>{ const e=$(k); if(e) e.parentNode.style.display='none'; }); suqExtras(say,close); }
   if($('sqPlay')) $('sqPlay').onclick=async()=>{ unlockAudio(); try{ const vs=await fetchVerse(L.ref); loop=false; setPlaylist(vs.map(v=>v.audio),vs.map(v=>v.audio2)); }catch(e){ toast('Fikk ikke hentet lyden'); } };
   d.querySelector('.sscale').onclick=()=>{ const b=d.querySelector('.sbeam'); b.classList.remove('weigh'); void b.getBoundingClientRect(); b.classList.add('weigh'); haptic(10); snd.chime([523,784],.04); setTimeout(()=>say('<div class="sqsay">Se: helt i vater. Full vekt, alltid. Ikke en dadel mindre.</div>'),1400); };
   d.querySelector('.scat').onclick=()=>{ haptic(6); snd.chime([880,988],.03); say('<div class="sqsay">Det er Hurayra, butikkatta. Følgesvennen Abū Hurayra fikk navnet sitt, «kattungens far», fordi han hadde en liten katt med seg mens han gjette (Tirmidhi). Hun får alltid den første biten.</div>'); };
@@ -3019,42 +3019,49 @@ const NEEDY=[{w:'Umm Saʿd',d:'en enke',k:'melk',l:'Barnebarna mine har ikke få
 const TGOOD={Pakistan:'rosa salt fra Khewra-gruvene',India:'en liten marmoreske med innlagte steiner',Mali:'et bogolan-tøy, farget med leire',['Bosnia-Hercegovina']:'en kobberkanne til kaffe',Tanzania:'en pose nellik fra kysten',Tyrkia:'en eske lokum',Polen:'en krukke skogshonning',Usbekistan:'et suzani-broderi',Bangladesh:'et stykke jamdani-stoff',Marokko:'en flaske arganolje',Nigeria:'et indigofarget tøy',Irak:'dadler fra Basra',Spania:'appelsiner',Egypt:'et ark papyrus',Syria:'en såpe fra Aleppo',Indonesia:'et batikstoff',Storbritannia:'en boks te',Somalia:'røkelse',Kenya:'en liten utskåret dør i tre',Japan:'en pose grønn te'};
 const FRIDECO=['lykt','krukke','benk','majlis','fuglebad','fontene','pergola','pafugl'];
 function miniFig(c,fem){ return `<svg viewBox="-20 -44 40 50" width="40" height="50" style="flex:none"><path d="M-12 4 Q-14 -16 -8 -24 Q0 -28 8 -24 Q14 -16 12 4Z" fill="${c}"/><ellipse cy="-31" rx="7" ry="8" fill="#9a6a44"/>${fem?'<path d="M-9 -30 Q-9 -42 0 -42 Q9 -42 9 -30 L11 -20 Q0 -16 -11 -20Z" fill="#2a2a3a"/>':'<ellipse cy="-37" rx="8.5" ry="4.5" fill="#efe4cc"/>'}</svg>`; }
-function suqExtras(say,close){ const box=$('sqX'); if(!box) return; const t=dayStr(); S.suq2=S.suq2||{}; const Q=S.suq2;
-  if(Q.ord&&Q.ord.due<t){ const o=Q.ord; Q.ord=null; save(); say(`<div class="sqsay">Forresten: ${esc(o.w)} fikk tak i ${GOODS[o.k].name.toLowerCase()} et annet sted. Ingen fare, det kommer flere kunder.</div>`); }
-  const B=[], ni=(dayDiff('2026-01-01',t)%NEEDY.length+NEEDY.length)%NEEDY.length, N=NEEDY[ni];
-  if(Q.gave!==t) B.push(['🤲',`${N.w} ved porten trenger hjelp`,()=>needy(N)]);
+function suqMission(){ const t=dayStr(); S.suq2=S.suq2||{}; const Q=S.suq2;
+  if(Q.ord&&Q.ord.due<t){ Q.lost=Q.ord; Q.ord=null; save(); }
+  if(Q.mDone===t) return {done:1,kind:Q.mKind};
+  const di=(dayDiff('2026-01-01',t)%997+997)%997, N=NEEDY[di%NEEDY.length];
+  if(Q.ord&&Q.ord.made!==t) return {kind:'lever',lab:`📜 Lever bestillingen til ${Q.ord.w}`,short:`lever ${Q.ord.n} ${GOODS[Q.ord.k].name.toLowerCase()} til ${Q.ord.w}`};
+  if(new Date().getDay()===5) return {kind:'fri',lab:'🕌 Fredagsboden',short:'se fredagsboden'};
   const tr=(typeof todaysTravellers==='function'?todaysTravellers():[]).filter(i=>!(Q.trv||{})[MONS[i].id]);
-  if(tr.length){ const m=MONS[tr[0]]; B.push(['🧳',`En reisende fra ${m.city} har en bod i dag`,()=>trav(tr[0])]); }
-  if(new Date().getDay()===5&&Q.fri!==t){ B.push(['🕌','Fredagsboden',fri]); }
-  if(Q.ord){ const o=Q.ord; B.push(['📜',`Bestilling: ${o.n} ${GOODS[o.k].name.toLowerCase()} til ${o.w}${(S.goods[o.k]||0)>=o.n?' · lever nå':` · du har ${S.goods[o.k]||0}`}`,deliver]); }
-  else if(restored('beite')&&Q.offer!==t) B.push(['📜','En kunde har en bestilling',offer]);
-  const list=()=>{ box.innerHTML=B.map((b,k)=>`<button class="btn ghost" data-x="${k}" style="text-align:left">${b[0]} ${esc(b[1])}</button>`).join(''); box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>B[+b.dataset.x][2]()); };
-  if(B.length>1&&!window._sqOpen){ box.innerHTML=`<button class="btn ghost" id="sqMore" style="border-color:rgba(231,194,107,.7)">✨ Hva skjer i suqen i dag? (${B.length})</button>`; $('sqMore').onclick=()=>{ window._sqOpen=1; list(); }; } else list();
+  const pool=[]; if(goodsVal()>0) pool.push({kind:'gi',lab:`🤲 ${N.w} ved porten trenger hjelp`,short:`gi noe til ${N.w} ved porten`,N});
+  if(tr.length&&goodsVal()>=8) pool.push({kind:'trv',lab:`🧳 En reisende fra ${MONS[tr[0]].city} har en bod`,short:`besøk den reisende fra ${MONS[tr[0]].city}`,i:tr[0]});
+  if(restored('beite')&&!Q.ord) pool.push({kind:'best',lab:'📜 En kunde har en bestilling',short:'hør hva kunden trenger'});
+  return pool.length?pool[di%pool.length]:null; }
+function suqExtras(say,close){ const box=$('sqX'); if(!box) return; const t=dayStr(); S.suq2=S.suq2||{}; const Q=S.suq2;
+  const M=suqMission(); if(Q.lost){ const o=Q.lost; Q.lost=null; save(); say(`<div class="sqsay">Forresten: ${esc(o.w)} fikk tak i ${GOODS[o.k].name.toLowerCase()} et annet sted. Ingen fare, det kommer flere kunder.</div>`); }
+  const fin=()=>{ Q.mDone=t; Q.mKind=M.kind; save(); taskHit('suqo'); };
+  if(!M){ box.innerHTML=''; return; }
+  if(M.done){ box.innerHTML='<button class="btn ghost" disabled style="opacity:.55">✓ Dagens oppdrag er gjort · nytt i morgen</button>'; return; }
+  box.innerHTML=`<button class="btn ghost" id="sqM" style="border-color:rgba(231,194,107,.8);text-align:left"><span style="display:block;font-size:11px;letter-spacing:1px;color:var(--gold)">DAGENS OPPDRAG</span>${esc(M.lab)}</button>`;
+  $('sqM').onclick=()=>({gi:()=>needy(M.N),trv:()=>trav(M.i),fri,best:offer,lever:deliver})[M.kind]();
   const re=()=>setTimeout(()=>suqExtras(say,close),60);
   function needy(N){ const has=Object.keys(GOODS).filter(k=>S.goods[k]>0), k=S.goods[N.k]>0?N.k:has[0];
     say(`<div style="display:flex;gap:10px;align-items:flex-start">${miniFig(N.c,/Umm|Ḥalīma/.test(N.w))}<div class="sqsay" style="flex:1"><b>${esc(N.w)}</b>, ${esc(N.d)}: «${esc(N.l)}»</div></div>`);
     box.innerHTML=k?`<button class="btn" id="ndG">Gi 1 ${esc(GOODS[k].name.toLowerCase())}</button><button class="btn ghost" id="ndN">Ikke i dag</button>`:`<p class="sqsay" style="margin:0">Du har ingenting å gi akkurat nå. Kom tilbake når dyrene har gitt noe.</p><button class="btn ghost" id="ndN">Tilbake</button>`;
-    if($('ndG')) $('ndG').onclick=()=>{ S.goods[k]--; S.given=(S.given||0)+1; Q.gave=t; taskHit('gi'); (S.diary=S.diary||[]).push({t:'sadaqa',d:t,x:`Ga ${GOODS[k].name.toLowerCase()} til ${N.w} i suqen`}); logEvent(`Ga ${GOODS[k].name.toLowerCase()} til ${N.w} i suqen.`); save(); haptic([10,30,10]); snd.chime([523,659,784],.05);
+    if($('ndG')) $('ndG').onclick=()=>{ S.goods[k]--; S.given=(S.given||0)+1; Q.gave=t; fin(); (S.diary=S.diary||[]).push({t:'sadaqa',d:t,x:`Ga ${GOODS[k].name.toLowerCase()} til ${N.w} i suqen`}); logEvent(`Ga ${GOODS[k].name.toLowerCase()} til ${N.w} i suqen.`); save(); haptic([10,30,10]); snd.chime([523,659,784],.05);
       say(`<div class="sqsay">${esc(N.w)} løfter hendene: «Må Allah velsigne deg og gi deg mer igjen.»</div><div class="sqno">«Sadaqa minsker ikke formuen.»</div><div class="sqref">Muslim 2588</div>`); re(); };
     $('ndN').onclick=()=>{ say('<div class="sqsay">Neste gang, in shā\' Allāh.</div>'); re(); }; }
   function trav(i){ const m=MONS[i], g=TGOOD[m.country]||`noe fra ${m.city}`, pr=8;
     say(`<div style="display:flex;gap:10px;align-items:flex-start">${miniFig('#4a6a5a')}<div class="sqsay" style="flex:1">«As-salāmu ʿalaykum! Jeg kom hit fra ${esc(m.city)}, ${esc(m.country)}. Jeg har med meg ${esc(g)}. Vil du bytte?»</div></div>`);
     box.innerHTML=`<button class="btn" id="tvB"${goodsVal()>=pr?'':' disabled'}>Bytt · ${pr} ✦</button><button class="btn ghost" id="tvN">Nei takk</button>`;
-    $('tvB').onclick=()=>{ if(!payGoods(pr)) return; Q.trv=Q.trv||{}; Q.trv[m.id]=t; (S.souv=S.souv||[]).push({id:m.id,g,d:t}); logEvent(`Kjøpte ${g} fra en reisende fra ${m.city}.`); save(); snd.coin(); say(`<div class="sqsay">«Barakallāhu fīk! Ta godt vare på det. Det minner deg om ${esc(m.city)}.»</div><div class="sqref">Ligger nå i lageret under «Fra suqen».</div>`); re(); };
+    $('tvB').onclick=()=>{ if(!payGoods(pr)) return; Q.trv=Q.trv||{}; Q.trv[m.id]=t; (S.souv=S.souv||[]).push({id:m.id,g,d:t}); fin(); logEvent(`Kjøpte ${g} fra en reisende fra ${m.city}.`); save(); snd.coin(); say(`<div class="sqsay">«Barakallāhu fīk! Ta godt vare på det. Det minner deg om ${esc(m.city)}.»</div><div class="sqref">Ligger nå i lageret under «Fra suqen».</div>`); re(); };
     $('tvN').onclick=()=>{ say('<div class="sqsay">«Ingen fare. Jeg er her en stund til.»</div>'); re(); }; }
   function fri(){ const wk=Math.floor(dayDiff('2026-01-02',t)/7), key=FRIDECO[((wk%FRIDECO.length)+FRIDECO.length)%FRIDECO.length], D=DECOR[key], pr=Math.ceil(D.price/2);
     say(`<div class="sqsay">Fredagsboden! I dag har jeg <b>${esc(D.name)}</b> til halv pris: <b>${pr} ✦</b> i stedet for ${D.price}. Bare i dag.</div>`);
     box.innerHTML=`<button class="btn" id="frB"${goodsVal()>=pr?'':' disabled'}>Bytt · ${pr} ✦</button><button class="btn ghost" id="frN">Ikke i dag</button>`;
-    $('frB').onclick=()=>{ if(!payGoods(pr)) return; S.inv[key]=(S.inv[key]||0)+1; Q.fri=t; save(); snd.coin(); say(`<div class="sqsay">${esc(D.name)} ligger på lageret ditt. Jumuʿa mubāraka!</div>`); re(); };
-    $('frN').onclick=()=>{ Q.fri=t; save(); say('<div class="sqsay">Jumuʿa mubāraka!</div>'); re(); }; }
+    $('frB').onclick=()=>{ if(!payGoods(pr)) return; S.inv[key]=(S.inv[key]||0)+1; Q.fri=t; fin(); save(); snd.coin(); say(`<div class="sqsay">${esc(D.name)} ligger på lageret ditt. Jumuʿa mubāraka!</div>`); re(); };
+    $('frN').onclick=()=>{ Q.fri=t; fin(); save(); say('<div class="sqsay">Jumuʿa mubāraka!</div>'); re(); }; }
   function offer(){ const ks=['melk','ull','egg'].filter(k=>GOODS[k]), k=ks[Math.floor(Math.random()*ks.length)], n=2+Math.floor(Math.random()*2), w=rnd(['Bilāl, bakeren','Umm Kulthūm, veveren','Saʿīd, karavanefører','Fāṭima, kokken']);
     Q.offer=t; save();
     say(`<div class="sqsay">${esc(w)} spør om noen kan skaffe <b>${n} ${esc(GOODS[k].name.toLowerCase())}</b> innen i morgen. Til gjengjeld får du honning. Tar du oppdraget?</div>`);
     box.innerHTML=`<button class="btn" id="ofY">Ja, jeg tar det</button><button class="btn ghost" id="ofN">Nei takk</button>`;
-    $('ofY').onclick=()=>{ Q.ord={k,n,w,due:addDays(t,1)}; save(); say(`<div class="sqsay">Avtale! Lever ${n} ${esc(GOODS[k].name.toLowerCase())} her i suqen før i morgen kveld.</div>`); re(); };
-    $('ofN').onclick=()=>{ say('<div class="sqsay">Helt greit. Det kommer flere.</div>'); re(); }; }
+    $('ofY').onclick=()=>{ Q.ord={k,n,w,due:addDays(t,1),made:t}; fin(); save(); say(`<div class="sqsay">Avtale! Lever ${n} ${esc(GOODS[k].name.toLowerCase())} her i suqen før i morgen kveld.</div>`); re(); };
+    $('ofN').onclick=()=>{ fin(); say('<div class="sqsay">Helt greit. Det kommer flere.</div>'); re(); }; }
   function deliver(){ const o=Q.ord; if((S.goods[o.k]||0)<o.n) return say(`<div class="sqsay">Du trenger ${o.n} ${esc(GOODS[o.k].name.toLowerCase())}, og du har ${S.goods[o.k]||0}. Du har til i morgen.</div>`);
-    S.goods[o.k]-=o.n; S.goods.honning=(S.goods.honning||0)+2; Q.ord=null; Q.done=(Q.done||0)+1; logEvent(`Leverte ${o.n} ${GOODS[o.k].name.toLowerCase()} til ${o.w}.`); save(); snd.coin(); haptic([10,30,10]);
+    S.goods[o.k]-=o.n; S.goods.honning=(S.goods.honning||0)+2; Q.ord=null; fin(); Q.done=(Q.done||0)+1; logEvent(`Leverte ${o.n} ${GOODS[o.k].name.toLowerCase()} til ${o.w}.`); save(); snd.coin(); haptic([10,30,10]);
     say(`<div class="sqsay">${esc(o.w)} er fornøyd: «Akkurat det jeg trengte. Her, to krukker honning til deg.»</div>`); re(); } }
 /* ================= PÅSKEEGG (bare noxp): kamelen som gråt ================= */
 const EGGON=()=>!!(window.JABAL&&(JABAL.skip||JABAL.egg));
@@ -3492,7 +3499,7 @@ function wiseFig(id){ if(FEMW()) return nuraFig(id); return sageSvg(id,'#d9d0b8'
 function wiseTap(e){ if(KAHWA&&R2&&kt().finW&&!kt().fin) return kFinaleCall(); kLek('gjeter'); taskHit('vis'); keeperTap(e); }
 function wiseIcon(){ return `<svg viewBox="-24 -70 48 76" width="46" height="80" style="flex:0 0 46px">${wiseFig('wIc'+Math.random().toString(36).slice(2,6))}</svg>`; }
 /* Trykk på deg selv: hjelp med dagens oppgaver */
-const TASKWHERE={gi:{q:'beite',el:'[onclick*="hzTap(\'suq\')"]',t:'Trykk på skiltet «Suqen». Under kjøpmannen ligger «Hva skjer i suqen i dag?», og der står noen ved porten.'},suq:{q:'beite',el:'[onclick*="hzTap(\'suq\')"]',t:'Trykk på skiltet «Suqen» og hør hva kjøpmannen leser i dag.'},rose:{q:'roser',el:'#beacons .beacon',t:'Én av de gamle rosene henger med hodet. Trykk på den og husk verset.'},knopp:{q:'roser',el:'#beacons .beacon',t:'Knoppen fra gårsdagens vers står i bedet. Trykk på den og fyll inn ordet som mangler.'},fix:{q:'beite',el:'#beacons .beacon',t:'Trykk på det som er knust: gjerdet, grinda, trauet eller skuret.'},dyr:{q:'beite',el:'#beacons .beacon',t:'Trykk på dyret med det gule utropstegnet.'},seed:{q:'frukt',el:'#beacons .beacon',t:'Trykk på «Så et frø». Frøet kom fra dagens gode gjerning.'},lytt:{q:'roser',el:'#beacons .bstar path',t:'Trykk på stjernen, så «Les dagens vers igjen» og «Hør verset». Har du ikke tatt verset ennå, gjør det først.'},vis:{q:'roser',el:'#items .wise',t:'Trykk på den vise mannen ved kanten av Rosehagen.'},vers:{q:'roser',el:'#beacons .bstar path',t:'Trykk på den glødende stjernen. Den gir deg dagens vers.'},dagbok:{q:'roser',el:'#beacons .bstar path',t:'Ta dagens vers. På slutten av økten kan du skrive en tanke.'},ord:{el:'#learnBtn',t:'Trykk på Lær. Dagens ord ligger der.'},hifz:{el:'#learnBtn',t:'Trykk på Lær og gå til Lysets tårn.'},
+const TASKWHERE={suqo:{q:'beite',el:'[onclick*="hzTap(\'suq\')"]',t:'Trykk på skiltet «Suqen». Dagens oppdrag ligger under kjøpmannen.'},rose:{q:'roser',el:'#beacons .beacon',t:'Én av de gamle rosene henger med hodet. Trykk på den og husk verset.'},knopp:{q:'roser',el:'#beacons .beacon',t:'Knoppen fra gårsdagens vers står i bedet. Trykk på den og fyll inn ordet som mangler.'},fix:{q:'beite',el:'#beacons .beacon',t:'Trykk på det som er knust: gjerdet, grinda, trauet eller skuret.'},dyr:{q:'beite',el:'#beacons .beacon',t:'Trykk på dyret med det gule utropstegnet.'},seed:{q:'frukt',el:'#beacons .beacon',t:'Trykk på «Så et frø». Frøet kom fra dagens gode gjerning.'},lytt:{q:'roser',el:'#beacons .bstar path',t:'Trykk på stjernen, så «Les dagens vers igjen» og «Hør verset». Har du ikke tatt verset ennå, gjør det først.'},vis:{q:'roser',el:'#items .wise',t:'Trykk på den vise mannen ved kanten av Rosehagen.'},vers:{q:'roser',el:'#beacons .bstar path',t:'Trykk på den glødende stjernen. Den gir deg dagens vers.'},dagbok:{q:'roser',el:'#beacons .bstar path',t:'Ta dagens vers. På slutten av økten kan du skrive en tanke.'},ord:{el:'#learnBtn',t:'Trykk på Lær. Dagens ord ligger der.'},hifz:{el:'#learnBtn',t:'Trykk på Lær og gå til Lysets tårn.'},
   rydd:{junk:1,t:'Trykk på de lysende prikkene over rotet. Hver prikk er én rydding.'},mat:{q:'beite',el:'#flock',t:'Trykk på dyrene for å gi dem mat.'},samle:{q:'beite',el:'#flock',t:'Trykk på varene ved dyrene for å samle dem.'},selg:{el:'#shopBtn',t:'Trykk på Basar og velg Marked.'},vann:{water:1,el:'#beacons .beacon',t:'Trykk på «Vann fra elven».'},host:{q:'frukt',el:'#beacons .beacon',t:'Trykk på de modne trærne.'}};
 function flash(sel){ const e=typeof sel==='string'?document.querySelector(sel):sel; if(!e) return; e.classList.remove('flashme'); void e.getBoundingClientRect(); e.classList.add('flashme'); setTimeout(()=>e.classList.remove('flashme'),6500); }
 function taskGuide(id){ const w=TASKWHERE[id]; if(!w) return taskGo(id); closeSheet(); let qi=-1, el=w.el;
