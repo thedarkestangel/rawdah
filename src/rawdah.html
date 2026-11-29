@@ -2337,15 +2337,15 @@ function makeTasksR2(){ const L=[{id:'vers',text:'Les og bygg dagens vers',goal:
   if(SUQX()&&unl('basar')&&jt().d0end){ const M=suqMission(); if(M&&!M.done) P.push({id:'suqo',text:'Dagens oppdrag i suqen: '+M.short,goal:1}); }
   if(!P.length) P.push({id:'vis',text:'Trykk på vismannen og hør hva han sier',goal:1},{id:'lytt',text:'Hør dagens vers en gang til',goal:1});
   const prio=['dyr','suqo','rose','host','seed','rydd','ord','vis','lytt']; P.sort((a,b)=>prio.indexOf(a.id)-prio.indexOf(b.id));
-  L.push(P[Math.random()<.7?0:Math.floor(Math.random()*P.length)]); return L.map(x=>Object.assign({},x,{prog:0})); }
+  let PP=P.filter(x=>x.id!==S.lastExtra); if(!PP.length) PP=P; const pick=PP[Math.floor(Math.random()*PP.length)]; S.lastExtra=pick.id; L.push(pick); return L.map(x=>Object.assign({},x,{prog:0})); }
 function makeTasks(){ if(R2) return makeTasksR2(); const L=[{id:'vers',text:'Les og bygg dagens vers',goal:1,core:1}], c=cleanCap();
   if(c) L.push({id:'rydd',text:c>=3?'Rydd 3 ting i hagen':`Rydd ${c} ting i hagen`,goal:Math.min(3,c)});
   else if(junkLeft()&&unl('basar')){ const k=needTool(); if(k&&S.nur>=TIERS[k][0][1]) L.push({id:'rydd',text:`Kjøp ${TIERS[k][0][0].toLowerCase()} i Basaren og rydd 1 ting`,goal:1}); }
   let V=taskPool(); while(L.length<3){ V=V.filter(x=>!L.some(y=>y.id===x.id)); if(!V.length) break; L.push(V[Math.floor(Math.random()*V.length)]); }
   return L.map(x=>Object.assign({},x,{prog:0})); }
 const TASKGATE={ord:'ord',dagbok:'dagbok',hifz:'hifz'};
-function ensureTasks(){ const t=dayStr(); if(S.tasks&&S.tasks.day===t&&S.tasks.list){ const f=S.tasks.list.find(x=>x.id==='fix'&&x.prog<x.goal); if(f&&(S.pfixDay===t||!PFIX.some(p=>!(S.pfix||{})[p[0]]))){ f.prog=f.goal; setTimeout(()=>{ renderTasks(); dayCheck(); },500); } } if(S.tasks&&S.tasks.day===t&&S.tasks.v2&&!S.tasks.list.some(x=>TASKGATE[x.id]&&!unl(TASKGATE[x.id])&&!x.prog)) return;
-  const old=S.tasks&&S.tasks.day===t?S.tasks.list:[], L=makeTasks(); L.forEach(x=>{ const o=old.find(y=>y.id===x.id); if(o) x.prog=Math.min(o.prog,x.goal); }); const v=L.find(x=>x.id==='vers'); if(v&&doneToday()) v.prog=1; L.forEach(x=>{ if(x.id==='fix'&&(S.pfixDay===t||!PFIX.some(p=>!(S.pfix||{})[p[0]]))) x.prog=x.goal; });
+function ensureTasks(){ const t=dayStr(); if(S.tasks&&S.tasks.day===t&&S.tasks.list){ const f=S.tasks.list.find(x=>x.id==='fix'&&x.prog<x.goal); if(f&&(S.pfixDay===t||restored('beite')||!PFIX.some(p=>!(S.pfix||{})[p[0]]))){ f.prog=f.goal; setTimeout(()=>{ renderTasks(); dayCheck(); },500); } } if(S.tasks&&S.tasks.day===t&&S.tasks.v2&&!S.tasks.list.some(x=>TASKGATE[x.id]&&!unl(TASKGATE[x.id])&&!x.prog)) return;
+  const old=S.tasks&&S.tasks.day===t?S.tasks.list:[], L=makeTasks(); L.forEach(x=>{ const o=old.find(y=>y.id===x.id); if(o) x.prog=Math.min(o.prog,x.goal); }); const v=L.find(x=>x.id==='vers'); if(v&&doneToday()) v.prog=1; L.forEach(x=>{ if(x.id==='fix'&&(S.pfixDay===t||restored('beite')||!PFIX.some(p=>!(S.pfix||{})[p[0]]))) x.prog=x.goal; });
   S.tasks={day:t,list:L,bonus:S.tasks&&S.tasks.day===t?S.tasks.bonus:false,v2:1,deed:S.tasks&&S.tasks.day===t?S.tasks.deed:null}; ensureDeed(); save(); }
 /* Dagens gode gjerning: utenfor appen, ingen nur, mellom deg og Allah */
 const DEEDS=[
@@ -2618,7 +2618,7 @@ function tick(){
 function renderReflect(){ $('reflect').innerHTML=REFLECT.map(r=>`<button>${r}</button>`).join(''); [...$('reflect').children].forEach(b=>b.onclick=()=>wordStep(b.textContent)); }
 const arN=x=>String(x||'').replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي');
 function wordInVerse(k){ if(!verses||!verses.length) return false; const st=arN(WORDS[k].a).replace(/^ال/,'').replace(/[ةه]$/,''); if(st.length<3) return false; return verses.some(v=>arN(v.ar).includes(st)); }
-function wordStep(refl){ const a=S.active; if(!R2||!a||a.short||a.kind==='hifz'||!unl('ord')||S.words.learned.includes(wordIndex())&&S.words.day&&S.words.day.d===dayStr()) return finish(refl);
+function wordStep(refl){ if(window._wsBusy) return; window._wsBusy=1; setTimeout(()=>{ window._wsBusy=0; },5000); const a=S.active; if(!R2||!a||a.short||a.kind==='hifz'||!unl('ord')||S.words.learned.includes(wordIndex())&&S.words.day&&S.words.day.d===dayStr()) return finish(refl);
   const t=dayStr(); if(!(S.words.day&&S.words.day.d===t)){ const hit=WORDS.findIndex((_,k)=>!S.words.learned.includes(k)&&wordInVerse(k)); S.words.day={d:t,i:hit>=0?hit:wordIndex()}; save(); }
   const i=S.words.day.i, w=WORDS[i], inV=wordInVerse(i);
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">DAGENS ORD</p><div class="card wordcard"><div class="big" id="wsBig">${esc(w.a)}</div><div class="tl">${esc(w.t)}</div><div class="mean">${esc(w.no)}<i>${esc(w.en)}</i></div><div class="root">Rot: <b>${esc(w.r)}</b></div><p style="text-align:left;margin-top:12px">${esc(w.x)}</p>${inV?'<p style="margin:8px 0 0;color:var(--gold2);font-size:14px">✦ En form av dette ordet står i verset du nettopp leste.</p>':`<p class="muted" style="font-size:12px">Brukes blant annet i ${esc(w.ref)}</p>`}</div><button class="btn" id="wsGo">Legg i Skatter · +3 nur</button>`);
@@ -2660,7 +2660,7 @@ function finish(refl){
     if(flockN()<farmCap()){ if(Math.random()<.25){ addYoung('kalv'); logEvent('En kalv er født på beitet.'); msgs.push('en kalv er født'); } else { addYoung('lam'); logEvent('Et lam er født på beitet.'); msgs.push('et lam er født'); } } else msgs.push('beitet er fullt: bygg gjerde eller stall for å få plass til flere'); }
   if(restored('frukt')){ if(!doneToday()){ const g=S.fruit.filter(t=>t.h==='ok'&&t.st<3); if(g.length) rnd(g).st++; }
     if(!S.fruit.length||(S.vs-AT.frukt)%4===0){ if(S.fruit.length<12&&a.kind!=='hifz'){ const type=FRUITS[S.fruit.length%FRUITS.length]; S.fruit.push({type,st:1,h:'ok'}); msgs.push(`et ${FRUITNAME[type].toLowerCase()} er plantet`);} } }
-  if(JABAL&&!doneToday()){ const d=jDay()+1; if(d===3&&new Date().getDay()!==5) jPush('teaser'); if(d===4&&!jt().baytOpen) jPush('teaser'); if((d===5||d===7)&&TSCH().length>=(d===5?2:3)){ jt().av=Math.max(jt().av||1,d===5?2:3); jPush('lys'); } if(d===7){ jt().freeze=S.vs; jPush('finale'); } }
+  if(JABAL&&!doneToday()){ const d=jDay()+1; if(d===3&&new Date().getDay()!==5) jPush('teaser'); if(d===4&&!jt().baytOpen) jPush('teaser'); if((d===5||d===7)&&TSCH().length>=(d===5?2:3)){ jt().av=Math.max(jt().av||1,d===5?2:3); jPush('lys'); } if(d===7){ jt().freeze=S.vs; if(!R2) jPush('finale'); } }
   kMark('okt'); if(KAHWA){ if(S.vs===1){ kt().q=(kt().q||[]).concat(['okt','apne']); save(); } }
   markDone(); endSessionUI(); updateGates(); setTimeout(dayCheck,6000);
   const rw=a._gain&&a.kind!=='hifz';
@@ -3119,9 +3119,7 @@ function openAdhkar(w,short){ w=w||adhNow(); let i=0, c=0; const L=short?ADHK.sl
 setInterval(()=>{ if(!window._wbGap||S.active||!S.introSeen) return; const g=window._wbGap; window._wbGap=0; evPush(()=>{ window.__evAt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Velkommen tilbake!</h3><p style="margin:0">«Det er ${g} dager siden sist. Rosene har ventet på deg, og hagen er akkurat der du forlot den. Ingenting er tapt. Ett vers om gangen, så er vi i gang igjen.»</p></div></div><button class="btn" id="wbOk">Bismillāh</button>`);
   $('wbOk').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); },300); }; },'welcomeback'); },3000);
-setInterval(()=>{ if(!window.JABAL||!R2||S.midBackup||S.active||!jt().d0end||jDay()<4||S.dayDone!==dayStr()) return; evPush(()=>{ if(S.midBackup) return; S.midBackup=1; save(); window.__evAt=Date.now();
-  openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">⛰️ FRA IBRAHIM</p><h3>Halvveis i testuka!</h3><p>Du har holdt på i ${jDay()} dager. Ta en sikkerhetskopi av fremgangen din nå, så mister du ingenting hvis noe skjer med telefonen eller nettleseren.</p><button class="btn" id="mbB">💾 Lagre fremgangen</button><button class="btn ghost" id="mbL">Senere</button>`);
-  $('mbB').onclick=openBackup; $('mbL').onclick=closeSheet; },'midbackup'); },7000);
+setInterval(()=>{ if(window.JABAL&&R2&&S.tour0&&!S.active&&(jt().q||[]).length) evPush(()=>{ if((jt().q||[]).length) jQueue(true); },'jq'); },3000);
 setInterval(()=>{ if(!NOXE()||S.adhIntro||!S.tour0||S.active||!(window.JABAL&&jt().d0end)||jDay()<2) return; evPush(()=>{ if(S.adhIntro) return; S.adhIntro=1; save(); window.__evAt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Morgen og kveld</h3><p style="margin:0">«Visste du at Profeten ﷺ hadde ord han sa hver morgen og hver kveld? Jeg har skrevet dem ned for deg under Velvære. Ingen poeng, ingen plikt. Bare for deg og Allah.»</p></div></div><button class="btn" id="aiGo">Vis meg</button><button class="btn ghost" id="aiL">Senere</button>`);
   $('aiGo').onclick=()=>openAdhkar(adhNow()); $('aiL').onclick=closeSheet; },'adhintro'); },6000);
@@ -3426,7 +3424,7 @@ function tourRun(steps,done,opt){ opt=opt||{}; if($('tour')) return; steps=steps
     let s=1; if(st.zoom){ s=st.zoom; const vr=$('vSec').getBoundingClientRect(), cx=r.x+r.w/2, cy=r.y+r.h/2; sv.style.willChange='transform'; sv.style.transition='transform .9s cubic-bezier(.3,.7,.2,1)'; sv.style.transformOrigin=`${cx-vr.left}px ${cy-vr.top}px`; sv.style.transform=`scale(${s})`; r={x:cx-r.w*s/2,y:cy-r.h*s/2,w:r.w*s,h:r.h*s}; } else unzoom();
     const pad=st.center?0:st.pad==null?8:st.pad, sp=$('tSpot'), c=$('tCard'), W=innerWidth, H=innerHeight;
     const R={x:Math.max(4,r.x-pad),y:Math.max(4,r.y-pad)}; R.w=Math.min(W-8,r.w+pad*2); R.h=Math.min(H-8,r.h+pad*2);
-    Object.assign(sp.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px',borderRadius:(st.round||Math.min(18,R.h/2))+'px'});
+    if(!sp||!document.getElementById('tour')) return; Object.assign(sp.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px',borderRadius:(st.round||Math.min(18,R.h/2))+'px'});
     c.classList.remove('on'); setTimeout(()=>{
       const sx={...st,k:femTxt(st.k),t:femTxt(st.t),d:femTxt(st.d)}; c.innerHTML=`<div class="tk">${esc(sx.k||'')}<span>${i+1} / ${steps.length}</span></div>${sx.w?`<div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:0 0 40px;margin-top:2px">${wiseIcon().replace('width="46" height="80"','width="40" height="70"')}</div><div style="flex:1"><h4>${esc(sx.t)}</h4><p>${sx.d}</p></div></div>`:`<h4>${esc(sx.t)}</h4><p>${sx.d}</p>`}<button class="btn" id="tNext">${sx.btn||(i===steps.length-1?(sx.last||'Skjønner!'):'Neste')}</button>`;
       const below=!st.center&&!st.full&&R.y+R.h/2<H*.52; if(st.center||st.full){ c.style.top=Math.max(20,H*.42-c.offsetHeight/2)+'px'; c.style.bottom=''; c.classList.add('on'); $('tNext').onclick=()=>{ haptic(6); i++; i<steps.length?show():end(); }; return; } c.style.top=below?Math.min(H-c.offsetHeight-12,R.y+R.h+14)+'px':''; c.style.bottom=below?'':Math.max(12,H-R.y+14)+'px';
@@ -3518,15 +3516,19 @@ function selfTap(e){ haptic(8); ensureTasks(); const L=(S.tasks.list||[]).filter
 /* Alt er gjort i dag: ta vare på deg selv */
 function dayAllDone(){ ensureTasks(); return doneToday()&&S.tasks.list.length&&S.tasks.list.every(t=>t.prog>=t.goal); }
 function dayCheck(){ if(S.dayDone===dayStr()||!dayAllDone()) return; S.dayDone=dayStr(); save();
-  if(R2&&window.JABAL&&jt().d0end&&rihlaEarned()>(S.rihla||0)){ window.__ldPend=1; return setTimeout(letterDay,3200); }
-  setTimeout(()=>dayDone(false),4200); }
+  if(R2&&window.JABAL&&jt().d0end&&(rihlaEarned()>(S.rihla||0)||finDue())){ window.__ldPend=1; return setTimeout(letterDay,3200); }
+  setTimeout(()=>{ if(R2&&!(window.JABAL&&!jt().d0end)) evPush(()=>dayDone(false),'daydone'); else dayDone(false); },4200); }
 function d0Call(){ window.__lt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Kom til hagen</h3><p style="margin:0">«Du har gjort alt for i dag, mashallah. Men før du går: kom til Rosehagen. Det er noe jeg må vise deg.»</p></div></div><button class="btn" id="d0Go">Ta meg til hagen</button>`);
   $('d0Go').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); setTimeout(()=>{ if(!S.starNudge&&document.querySelector('#beacons .bstar')) starNudge(); else comeBackTomorrow(); },900); },400); }; }
+function finDue(){ return !!(window.JABAL&&R2&&jDay()>=7&&!jt().finale); }
+function calmThen(fn){ let calm=0; const t0=Date.now(); const t=setInterval(()=>{ const busy2=(finDue()&&Date.now()-t0<180000)||_postShow||$('sheet').classList.contains('on')||SQ.length||document.querySelector('.hletter,.hdl,#egScn,#tour'); calm=busy2?0:calm+1; if(calm>=5){ clearInterval(t); fn(); } },300); }
 function letterDay(){ window.__lt=Date.now();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()}</p><div style="display:flex;gap:10px;align-items:flex-start;margin-top:4px">${wiseIcon()}<div style="flex:1"><h3 style="margin:0 0 4px">Kom til hagen!</h3><p style="margin:0">«Kom til Rosehagen, fort. Jeg tror noen er på vei hjem fra en lang reise.»</p></div></div><button class="btn" id="ldGo">Ta meg til hagen</button>`);
-  $('ldGo').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); setTimeout(()=>{ const before=S.rSeen||0; checkRihla(true);
-    let calm=0; const t=setInterval(()=>{ const busy2=(S.rSeen||0)<=before||_postShow||$('sheet').classList.contains('on')||SQ.length||document.querySelector('.hletter,.hdl'); calm=busy2?0:calm+1; if(calm>=5){ clearInterval(t); window.__ldPend=0; dayDone(false); } },300); },900); },400); }; }
+  $('ldGo').onclick=()=>{ closeSheet(); setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id==='roser')); renderAll(); setTimeout(()=>{ const before=S.rSeen||0;
+    const letter=rihlaEarned()>(S.rihla||0); const after=()=>{ if(finDue()){ jFinale(); calmThen(()=>{ window.__ldPend=0; evPush(()=>dayDone(false),'daydone'); }); } else { window.__ldPend=0; evPush(()=>dayDone(false),'daydone'); } };
+    if(!letter) return after(); checkRihla(true);
+    let calm=0; const t=setInterval(()=>{ const busy2=(S.rSeen||0)<=before||_postShow||$('sheet').classList.contains('on')||SQ.length||document.querySelector('.hletter,.hdl'); calm=busy2?0:calm+1; if(calm>=5){ clearInterval(t); after(); } },300); },900); },400); }; }
 function dayDone(manual){ if(!manual&&R2&&window.JABAL&&!jt().d0end) return d0Call();
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">ALT ER GJORT I DAG · MASHALLAH</p><h3>Ta vare på deg selv også</h3>
   <div class="card"><p style="margin:0;font-family:var(--serif);font-size:17px;line-height:1.45">«Kroppen din har en rett over deg.»</p><p style="margin:6px 0 0;font-size:12px;color:var(--muted)">Profeten ﷺ · Bukhari</p></div>
@@ -3974,7 +3976,7 @@ function enoughToday(){ openSheet(`<h3 style="text-align:center">Du har gjort no
 function backupNudge(){ if(!S.introSeen||S.active||busy||(typeof sess!=='undefined'&&sess)||(S.vs||0)<3) return false; const last=S.lastBackup||S.firstBackupNudge||0, wk=7*864e5;
   if(!S.firstBackupNudge&&!S.lastBackup){ S.firstBackupNudge=Date.now()-wk; }
   if(Date.now()-last<wk||S.backupNudgeDay===dayStr()||$('sheet').classList.contains('on')) return false;
-  S.backupNudgeDay=dayStr(); save();
+  S.backupNudgeDay=dayStr(); if(!S.lastBackup) S.firstBackupNudge=Date.now(); save();
   openSheet(`<h3>Ta vare på hagen din</h3><p>All fremgang ligger bare på denne telefonen. Telefonen kan i sjeldne tilfeller slette lagrede data, og da forsvinner hagen og reisebrevene. Det tar ti sekunder å lagre en kopi.</p><p style="font-size:12.5px;color:var(--muted)">${S.lastBackup?`Siste kopi: ${new Date(S.lastBackup).toLocaleDateString('no-NO',{day:'numeric',month:'long'})}.`:'Du har ikke tatt noen kopi ennå.'}</p><button class="btn" id="bnGo">Lagre kopi nå</button><button class="btn ghost" id="bnLater">Påminn meg neste uke</button>`);
   $('bnGo').onclick=openBackup; $('bnLater').onclick=()=>{ S.firstBackupNudge=Date.now(); if(S.lastBackup) S.lastBackup=Math.max(S.lastBackup,Date.now()-6*864e5); save(); closeSheet(); }; return true; }
 /* ================= VELVÆRE · hvile, vann, søvn og bønn ================= */
@@ -4779,7 +4781,7 @@ function jCaveNudge(){ if(!JABAL||S.active||(S.signs||{}).hund) return false; co
   if(!t) return false;
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">VISMANNEN</p><h3>${t}</h3><p style="font-style:italic">${x}</p><p style="font-size:12px;color:var(--gold2);margin-top:0">${esc(keeper())}</p>${wd===4?'':'<button class="btn" id="cvGo">Gå til Beitet</button>'}<button class="btn ghost" id="cvOk">${wd===4?'In shā\' Allāh':'Senere'}</button>`);
   if($('cvGo')) $('cvGo').onclick=()=>{ closeSheet(); setTimeout(()=>enterQuad(bi),50); }; $('cvOk').onclick=closeSheet; return true; }
-function jQueue(){ if(!JABAL) return false; if(!jt().welcome){ if(!S.introSeen||(R2&&!S.tour0&&!$('intro').classList.contains('on'))) return false; jWelcome(); return true; } if(R2&&!S.tour0) return false; if(R2&&(jt().q||[]).length&&Date.now()-(window.__evAt||0)<evGap()) return false; if(R2&&(jt().q||[]).length) window.__evAt=Date.now(); const q=jt().q||[]; if(!q.length) return jCaveNudge(); const k=q.shift(); jt().q=q; save();
+function jQueue(fromEv){ if(!JABAL) return false; if(!jt().welcome){ if(!S.introSeen||(R2&&!S.tour0&&!$('intro').classList.contains('on'))) return false; jWelcome(); return true; } if(R2&&!S.tour0) return false; if(R2&&(jt().q||[]).length&&!fromEv) return false; if(R2&&(jt().q||[]).length) window.__evAt=Date.now(); const q=jt().q||[]; if(!q.length) return jCaveNudge(); const k=q.shift(); jt().q=q; save();
   setTimeout(()=>({teaser:jTeaser,finale:jFinale,lys:jLys})[k]&&({teaser:jTeaser,finale:jFinale,lys:jLys})[k](),500); return true; }
 function jLys(){ const n=SCH[TSCH()[tAvail()-1]]; openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">VISMANNEN</p><h3>Det lyser i huset igjen …</h3><div class="card mod">${wiseIcon()}<div style="flex:1"><p style="margin:0;font-style:italic">«I natt så jeg lys i et nytt vindu i huset i tåka. Noen har kommet. Skal vi gå og se?»</p><p style="margin:6px 0 0;font-size:12px;color:var(--gold2)">– vismannen</p></div></div><button class="btn" id="jlGo">Ja, vi går</button><button class="btn ghost" id="jlL">Senere</button>`); $('jlGo').onclick=()=>{ closeSheet(); (R2?goBayt():(toOverview(), setTimeout(()=>openHikma(),600))); }; $('jlL').onclick=()=>{ closeSheet(); toast(HZTXT(),3600); }; }
 function updJabalBtn(){ const b=$('jabalBtn'); if(!b||!JABAL) return; b.style.display=S.active?'none':''; const d=Math.min(jDay(),7); b.innerHTML=`⛰️ Dag ${d}/7${d>=7?' ✓':''}`; const dv=$('devBtn'); if(dv) dv.style.display=JABAL.dev&&!S.active?'':'none'; }
@@ -4933,7 +4935,7 @@ if(R2&&S.rSeen==null){ S.rSeen=S.rihla||0; save(); }
 if(R2) setInterval(()=>{ if(!window.__ldPend&&S.introSeen&&S.tour0&&!S.active&&S.dayDone===dayStr()&&rihlaEarned()>(S.rihla||0)) checkRihla(); },5000);
 fetchSurahList().then(l=>{ surahMeta=surahMeta||l; if(!R2&&(S.rihla||0)>0&&!S.rihlaIntro&&S.introSeen){ S.rihlaIntro=1; save(); setTimeout(()=>{ if(!$('sheet').classList.contains('on')) openRihlaIntro(latestMon()); else S.rihlaIntro=0; },1500); } const before=S.rihla||0; if(rihlaEarned()>before&&S.introSeen) checkRihla(); }).catch(()=>{});
 if(!KAHWA&&!JABAL&&'serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__rawdah={haptic,suqScene,wordStep,CATS,setV:v=>{verses=v},openLearn,openWell,wellNudge,openHikma,openScholar,hikmaTick,HIKMA,showAway,dailyCheck,signTap,SIGNS,openNur,openGuide,showTitle,EGGS,eggTap,enoughToday,backupNudge,shortHTML,travTalk,lifeLayer,spin,openRihlaIntro,rihlaNext,openRihla,openPostcard,MONS,checkRihla,playChapter,openAlbum,weekly,snd,openShop,openBook,openBackup,receiveRose,giftRose,b64e,special,S,save,renderAll,enterQuad,toOverview,dayStr,addDays,openWord,openHifz,openMeg,get Q(){return Q;},get sess(){return sess;}};
+window.__rawdah={taskHit,dayCheck,haptic,suqScene,wordStep,CATS,setV:v=>{verses=v},openLearn,openWell,wellNudge,openHikma,openScholar,hikmaTick,HIKMA,showAway,dailyCheck,signTap,SIGNS,openNur,openGuide,showTitle,EGGS,eggTap,enoughToday,backupNudge,shortHTML,travTalk,lifeLayer,spin,openRihlaIntro,rihlaNext,openRihla,openPostcard,MONS,checkRihla,playChapter,openAlbum,weekly,snd,openShop,openBook,openBackup,receiveRose,giftRose,b64e,special,S,save,renderAll,enterQuad,toOverview,dayStr,addDays,openWord,openHifz,openMeg,get Q(){return Q;},get sess(){return sess;}};
 }
 </script>
 </body>
