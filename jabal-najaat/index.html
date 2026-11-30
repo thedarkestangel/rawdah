@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · 0674b04"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · c61f9df"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1560,7 +1560,7 @@ function renderSection(){
   if(!doneToday()&&S.hud&&S.hud.day===dayStr()&&S.hud.show&&!S.hud.seen&&!S.active&&!busy&&S.vs>=2){ h+=hudSvg(168,452); b+=beacon(168,416,'En hærfugl har kommet',-22); }
   $('rainbow').innerHTML=(S.streak>0&&S.streak%7===0&&doneToday())?`<g opacity=".55">${['#e46a6a','#f2a14e','#f2d94e','#7fd36a','#6aa8e0','#9a7ae0'].map((c,i)=>`<path d="M-30 340 A230 230 0 0 1 420 340" fill="none" stroke="${c}" stroke-width="7" transform="translate(${i*3.5} ${i*7}) scale(${1-i*.018})"/>`).join('')}</g>`:'';
   if(inStell()&&q.id!=='beite') h+=`<g class="helper keeper">${shepherdSvg(318,660)}</g>`;
-  { const LL=lifeLayer(q.id), EG=eggLayer(q.id); h=hzLayer(q.id)+(R2&&q.id==='beite'?pastureBack():'')+(R2&&q.id==='frukt'?orchardBack():'')+LL.back+EG.back+fishLayer()+h+LL.front+EG.sky+(restored(q.id)?perchLayer(q.id):'')+signLayer(q.id)+wiseLayer(q.id)+r2Layer(q.id)+hmLayer(q.id)+dogLayer(q.id)+adhLayer(q.id)+(KAHWA?raisinLayer(q.id)+rumiLayer(q.id):'')+weatherLayer()+(R2&&q.id==='taarn'?eerieFront():''); }
+  { const LL=lifeLayer(q.id), EG=eggLayer(q.id); h=hzLayer(q.id)+(R2&&q.id==='beite'?pastureBack():'')+(R2&&q.id==='frukt'?orchardBack():'')+LL.back+EG.back+fishLayer()+h+LL.front+EG.sky+(restored(q.id)?perchLayer(q.id):'')+signLayer(q.id)+wiseLayer(q.id)+r2Layer(q.id)+hmLayer(q.id)+dogLayer(q.id)+camLayer(q.id)+adhLayer(q.id)+(KAHWA?raisinLayer(q.id)+rumiLayer(q.id):'')+weatherLayer()+(R2&&q.id==='taarn'?eerieFront():''); }
   b+=r2Beacons(q.id); b+=bqEnd(); $('items').innerHTML=h; $('beacons').innerHTML=b; requestAnimationFrame(placeStar);
   $('prevQ').style.visibility=curQ>0?'visible':'hidden'; $('nextQ').style.visibility=curQ<3?'visible':'hidden';
 }
@@ -3108,7 +3108,8 @@ function suqExtras(say,close){ const box=$('sqX'); if(!box) return; const t=dayS
 const EGGON=()=>!!(window.JABAL&&(JABAL.skip||JABAL.egg));
 const NOXE=()=>!!(window.JABAL&&JABAL.skip);
 let _ctN=0,_ctT=0;
-function camelTap(){ if(!EGGON()||NOXE()||S.active) return hzTap('suq'); const t=Date.now(); if(t-_ctT>2500) _ctN=0; _ctT=t; _ctN++; haptic(8);
+function camelTap(){ return hzTap('suq'); }
+function camelTap2(){ if(!EGGON()||NOXE()||S.active) return; const t=Date.now(); if(t-_ctT>2500) _ctN=0; _ctT=t; _ctN++; haptic(8);
   if(_ctN<3){ snd.chime([196+_ctN*20],.05); return; } _ctN=0; if(S.egg) return toast('Kamelen hviler nå trygt på beitet.',2400); camelScene(); }
 function camelScene(){ if($('egScn')) return; closeSheet(); const d=document.createElement('div'); d.id='egScn';
   d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><g id="egC" transform="translate(420 640) scale(4)">${camel(0,0,1,'#b08050')}</g><g id="egT"></g></svg><div class="bsCap" id="egCap"></div><div class="bsBtns" id="egBtns"></div>`;
@@ -3195,6 +3196,8 @@ function birdScene(){ if($('egScn')||S.egg2) return; closeSheet(); const d=docum
 function hdDog(sc,st){ const c='#b58a5a',d='#8a643c'; return `<g transform="scale(${sc})">`+(st==='lie'
   ?`<path d="M-22 0 Q-24 -12 -8 -13 L12 -12 Q20 -12 20 -4 L20 0Z" fill="${c}"/><path d="M14 -10 Q16 -22 26 -20 Q34 -18 34 -10 Q34 -4 26 -4 L16 -4Z" fill="${c}"/><path d="M22 -20 q-4 -6 -8 -2 q2 6 6 6Z" fill="${d}"/><path d="M-22 -6 q-10 -4 -12 2" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M4 0 h16 M-18 0 h14" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`
   :`<path d="M-20 -8 Q-22 -20 -6 -21 L12 -20 Q20 -19 20 -10 L18 -4 Q0 -2 -18 -4Z" fill="${c}"/><path d="M-16 -5 v14 M-9 -4 v13 M10 -5 v14 M16 -6 v13" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M14 -18 Q16 -30 26 -28 Q35 -26 35 -18 Q35 -11 27 -11 L17 -12Z" fill="${c}"/><path d="M22 -28 q-4 -7 -8 -2 q2 7 6 7Z" fill="${d}"/><g class="hdT"><path d="M-20 -14 q-10 -8 -13 -2" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`+(st==='thirst'?`<path class="hdTg" d="M31 -12 q2 7 -2 8 q-3 -1 -1 -8Z" fill="#d9707a"/>`:''))+`</g>`; }
+function camLayer(q){ if(!EGGON()||NOXE()||q!=='frukt'||S.active||S.egg) return '';
+  return `<g class="hzcam" onclick="event.stopPropagation();camelTap2()" style="cursor:pointer">${camel(80,640,2.2,'#b08050')}<rect x="36" y="572" width="104" height="78" fill="transparent"/></g>`; }
 function dogLayer(q){ if(!NOXE()||q!=='frukt'||S.active) return '';
   if(S.egg3) return `<g transform="translate(64 606)" onclick="event.stopPropagation();toast('Hunden fra elvebredden. Han har det godt her.',2400)" style="cursor:pointer">${hdDog(1,'lie')}<rect x="-30" y="-26" width="70" height="34" fill="transparent"/></g>`;
   if(S.vs<2) return '';
@@ -3220,8 +3223,8 @@ function dogScene(){ if($('egScn')||S.egg3) return; closeSheet(); const d=docume
     cap(WN(),'Et menneske ble tilgitt for en sokk med vann. Ingen god gjerning er for liten, og ingen skapning er for ringe. Fra i dag hører han til i Frukthagen.'); await next('Alḥamdulillāh');
     S.egg3=dayStr(); save(); d.classList.remove('on'); setTimeout(()=>{ d.remove(); renderSection(); toast('Hunden har funnet seg et sted i Frukthagen 🐕',3000); const a=window._afterEgg; window._afterEgg=null; if(a) setTimeout(a,3400); },500); })(); }
 function eggMiss(){ if(!EGGON()) return []; if(NOXE()) return S.egg3?[]:['dog']; const m=[]; if(!S.egg) m.push('camel'); if(!S.egg2) m.push('bird'); return m; }
-const EGGHINT={camel:'Ved suqen bak Beitet står to kameler. Trykker du tre ganger på en av dem, kommer hun bort til deg med en fortelling fra Profeten ﷺ.',bird:'Nede til høyre i Rosehagen hopper en liten rødbrun fugl urolig rundt. Trykker du tre ganger på henne, får du vite hvorfor.',dog:'Ved elvebredden i Frukthagen ligger en hund som ikke har det godt. Trykker du tre ganger på ham, får du høre en fortelling fra Profeten ﷺ.'};
-const EGGGO={camel:['beite',()=>camelScene()],bird:['roser',()=>birdScene()],dog:['frukt',()=>dogScene()]};
+const EGGHINT={camel:'Nede til venstre i Frukthagen står en kamel helt alene. Trykker du tre ganger på henne, kommer hun bort til deg med en fortelling fra Profeten ﷺ.',bird:'Nede til høyre i Rosehagen hopper en liten rødbrun fugl urolig rundt. Trykker du tre ganger på henne, får du vite hvorfor.',dog:'Ved elvebredden i Frukthagen ligger en hund som ikke har det godt. Trykker du tre ganger på ham, får du høre en fortelling fra Profeten ﷺ.'};
+const EGGGO={camel:['frukt',()=>camelScene()],bird:['roser',()=>birdScene()],dog:['frukt',()=>dogScene()]};
 function eggReveal(then){ const m=eggMiss(); if(!m.length) return then&&then(); const k=m[0];
   openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()} · ET SISTE ORD</p><h3>Du gikk forbi noe …</h3><div class="card mod">${wiseIcon()}<div style="flex:1"><p style="margin:0;font-style:italic">«Det var gjemt ${m.length>1?'to ting':'noe'} i hagen som ingen fortalte deg om. ${m.map(x=>EGGHINT[x]).join(' ')} Vil du se?»</p></div></div><button class="btn" id="egGo">Vis meg</button><button class="btn ghost" id="egL">Neste gang</button>`);
   $('egGo').onclick=()=>{ closeSheet(); window._afterEgg=then; setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id===EGGGO[k][0])); renderAll(); setTimeout(EGGGO[k][1],900); },300); };
