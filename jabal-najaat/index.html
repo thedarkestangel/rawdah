@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · 570b1a3"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "najaat", "who": "Najaat", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · 58b5a54"};(function(){var k="rawdah_resetv_najaat",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_najaat","jabal_najaat_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_najaat_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2354,7 +2354,8 @@ function makeTasksR2(){ const L=[{id:'vers',text:'Les og bygg dagens vers',goal:
   droopPick(); if(S.droop&&S.droop.i>=0) P.push({id:'rose',text:'Få en rose til å rette seg opp',goal:1});
   if(restored('frukt')&&S.fruit.some(t=>t.st>=3&&t.h==='ok')) P.push({id:'host',text:'Høst et modent tre',goal:1});
   if(restored('frukt')&&S.seeds>0&&S.fruit.length<12) P.push({id:'seed',text:'Så et frø i Frukthagen',goal:1});
-  if(SUQX()&&unl('basar')&&jt().d0end){ const M=suqMission(); if(M&&!M.done) P.push({id:'suqo',text:'Dagens oppdrag i suqen: '+M.short,goal:1}); else if(!M&&goodsVal()>0&&(S.suq2||{}).gave!==dayStr()) P.push({id:'suqo',text:'Gi sadaqa til den som venter ved porten i suqen',goal:1}); }
+  if(SUQX()&&unl('basar')&&jt().d0end&&(!S.suqTalk||S.suqTalk===dayStr())){ if(!S.suqTalk) P.push({id:'suqo',text:'Gå til suqen og hils på kjøpmannen',goal:1}); }
+  else if(SUQX()&&unl('basar')&&jt().d0end){ const M=suqMission(); if(M&&!M.done) P.push({id:'suqo',text:'Dagens oppdrag i suqen: '+M.short,goal:1}); else if(!M&&goodsVal()>0&&(S.suq2||{}).gave!==dayStr()) P.push({id:'suqo',text:'Gi sadaqa til den som venter ved porten i suqen',goal:1}); }
   if(!P.length) P.push({id:'vis',text:'Trykk på vismannen og hør hva han sier',goal:1},{id:'lytt',text:'Hør dagens vers en gang til',goal:1});
   const prio=['dyr','suqo','rose','host','seed','rydd','ord','vis','lytt']; P.sort((a,b)=>prio.indexOf(a.id)-prio.indexOf(b.id));
   let PP=P.filter(x=>x.id!==S.lastExtra); if(!PP.length) PP=P; const pick=PP[Math.floor(Math.random()*PP.length)]; S.lastExtra=pick.id; L.push(pick); return L.map(x=>Object.assign({},x,{prog:0})); }
@@ -3022,17 +3023,18 @@ function suqScene(first){ if($('suqScn')) return; window._sqOpen=0; const i=firs
   d.querySelector('.sman').classList.add('read');
   if(SUQX()){ const vh=`${L.ar?`<div class="sqar">${L.ar}</div>`:''}<div class="sqno">«${esc(L.no)}»</div><div class="sqref">${esc(L.k)}</div><div class="sqsay">${esc(L.say)}</div>`;
     tx.style.transition='none'; tx.insertAdjacentHTML('afterend','<div id="sqTx2"></div>');
-    if(S.suqTalk){ tx.innerHTML=`<div class="sqsay" style="margin-top:2px">As-salāmu ʿalaykum, ${F}! Godt å se deg igjen. Dagens ord fra boden:</div>${vh}`; }
+    if(S.suqTalk&&S.suqTalk===dayStr()){ tx.innerHTML=`<div class="sqsay" style="margin-top:2px">Godt å se deg igjen, ${F}! Boden åpner for handel i morgen, in shāʾ Allāh. Dagens ord har du allerede fått:</div>${vh}`; const bt=d.querySelector('.sqbtns'); [...bt.children].forEach(c=>{ if(c.id!=='sqBye') c.style.display='none'; }); }
+    else if(S.suqTalk){ tx.innerHTML=`<div class="sqsay" style="margin-top:2px">As-salāmu ʿalaykum, ${F}! Godt å se deg igjen. Dagens ord fra boden:</div>${vh}`; }
     else { const bt=d.querySelector('.sqbtns'); bt.style.display='none'; const cap=d.querySelector('.sqcap'); const me=FEMW()?'al-Shifāʾ bint ʿAbdillāh':'ʿUrwa al-Bāriqī';
       const T=[`As-salāmu ʿalaykum, ${F}! Jeg heter ${me}. ${FEMW()?'Jeg var en av de første som utvandret til Medina, og huset mitt lå mellom moskeen og markedet. Profeten ﷺ spurte meg noen ganger om råd om handel. (Det fortelles også at ʿUmar ga meg ansvar på markedet, men den kilden er svak.)':'Profeten ﷺ ga meg en gang én dinar for å kjøpe en sau. Jeg kjøpte to, solgte den ene for én dinar og kom tilbake med både sauen og dinaren. Da ba han om velsignelse i handelen min. (Bukhārī 3642)'}`,
         'Her i suqen kan du <b>bytte varer</b>. Melk, ull og egg fra dyrene dine, og frukt fra trærne, bytter du mot frø, pynt og annet til hagen.',
         'Hver morgen leser jeg <b>et ord om ærlig handel</b>, fra Koranen eller sunnah. Dagens er dette:'+vh,
         'Noen dager har jeg <b>et oppdrag</b> til deg: en kunde som trenger noe innen i morgen, en reisende fra brevene dine som har en bod her, eller fredagsboden. De andre dagene står det noen ved porten som trenger <b>sadaqa</b>.',
-        S.suqGift?'Det var alt. Kom innom når du vil, boden står åpen hver dag.':'🎁 Og her: en velkomstgave. Tre melk, to ull, to egg og en frukt. Ingen skal gå tomhendt fra sin første handel.'];
+        S.suqGift?'Det var alt for i dag. Kom tilbake i morgen, så handler vi.':'🎁 Og her: en velkomstgave. Tre melk, to ull, to egg og en frukt. Ingen skal gå tomhendt fra sin første handel. Kom tilbake i morgen, så handler vi.'];
       let k=0; const nx=document.createElement('button'); nx.className='btn'; nx.style.marginTop='10px'; cap.appendChild(nx);
       const step=()=>{ tx.insertAdjacentHTML('beforeend',`<div class="sqsay" style="margin-top:${k?8:2}px;font-style:normal">${T[k]}</div>`); if(k===T.length-1&&!S.suqGift){ S.suqGift=1; const G={melk:3,ull:2,egg:2,frukt:1}; Object.entries(G).forEach(([q,n])=>S.goods[q]=(S.goods[q]||0)+n); save(); snd.chime([659,784,988],.05); haptic([10,30,10]); }
         nx.textContent=k===T.length-1?'Takk!':'Fortell mer'; cap.scrollTop=cap.scrollHeight; };
-      nx.onclick=()=>{ if(k<T.length-1){ k++; step(); } else { nx.remove(); S.suqTalk=1; save(); bt.style.display=''; cap.scrollTop=cap.scrollHeight; } };
+      nx.onclick=()=>{ if(k<T.length-1){ k++; step(); } else { S.suqTalk=dayStr(); save(); taskHit('suqo'); $('sqBye').click(); } };
       step(); } }
   else {
   say(`<div class="sqsay">As-salāmu ʿalaykum, ${F}! ${first?'Velkommen til suqen. Før vi handler: hør hva jeg leser hver morgen.':'Godt å se deg igjen. Hør dagens ord fra boden:'}</div>`);
