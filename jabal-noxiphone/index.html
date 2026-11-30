@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "noxiphone", "who": "noxp (iPhone)", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "skip": true, "resetv": 2, "build": "bygg 30.11.2026 · 47abd56"};(function(){var k="rawdah_resetv_noxiphone",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_noxiphone","jabal_noxiphone_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_noxiphone_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "noxiphone", "who": "noxp (iPhone)", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "skip": true, "resetv": 2, "build": "bygg 30.11.2026 · e75758b"};(function(){var k="rawdah_resetv_noxiphone",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_noxiphone","jabal_noxiphone_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_noxiphone_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3109,7 +3109,7 @@ const EGGON=()=>!!(window.JABAL&&(JABAL.skip||JABAL.egg));
 const NOXE=()=>!!(window.JABAL&&JABAL.skip);
 let _ctN=0,_ctT=0;
 function camelTap(){ return hzTap('suq'); }
-function eggPing(ev,txt){ const g=ev&&ev.currentTarget; if(g&&g.animate) g.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:320}); if(!ev||ev.clientX==null) return;
+function eggPing(ev,txt){ const g=ev&&ev.currentTarget; if(g&&g.animate) g.animate([{translate:'0 0'},{translate:'0 -6px'},{translate:'0 0'}],{duration:320}); if(!ev||ev.clientX==null) return;
   const b=document.createElement('div'); b.textContent=txt; b.style.cssText=`position:fixed;left:${ev.clientX}px;top:${ev.clientY-64}px;transform:translateX(-50%);background:rgba(20,16,40,.92);color:#f3e6c4;border:1px solid rgba(231,194,107,.5);border-radius:12px;padding:5px 10px;font-size:14px;z-index:9000;pointer-events:none;white-space:nowrap`;
   document.body.appendChild(b); b.animate([{opacity:0,marginTop:'6px'},{opacity:1,marginTop:'0px',offset:.15},{opacity:1,offset:.75},{opacity:0,marginTop:'-14px'}],{duration:1700}).onfinish=()=>b.remove(); }
 function camelTap2(ev){ if(!EGGON()||NOXE()||S.active) return; const t=Date.now(); if(t-_ctT>4000) _ctN=0; _ctT=t; _ctN++; haptic(8);
@@ -3226,12 +3226,20 @@ function dogScene(){ if($('egScn')||S.egg3) return; closeSheet(); const d=docume
     cap(WN(),'Et menneske ble tilgitt for en sokk med vann. Ingen god gjerning er for liten, og ingen skapning er for ringe. Fra i dag hører han til i Frukthagen.'); await next('Alḥamdulillāh');
     S.egg3=dayStr(); save(); d.classList.remove('on'); setTimeout(()=>{ d.remove(); renderSection(); toast('Hunden har funnet seg et sted i Frukthagen 🐕',3000); const a=window._afterEgg; window._afterEgg=null; if(a) setTimeout(a,3400); },500); })(); }
 function eggMiss(){ if(!EGGON()) return []; if(NOXE()) return S.egg3?[]:['dog']; const m=[]; if(!S.egg) m.push('camel'); if(!S.egg2) m.push('bird'); return m; }
-const EGGHINT={camel:'Nede til venstre i Frukthagen står en kamel helt alene. Trykker du tre ganger på henne, kommer hun bort til deg med en fortelling fra Profeten ﷺ.',bird:'Nede til høyre i Rosehagen hopper en liten rødbrun fugl urolig rundt. Trykker du tre ganger på henne, får du vite hvorfor.',dog:'Ved elvebredden i Frukthagen ligger en hund som ikke har det godt. Trykker du tre ganger på ham, får du høre en fortelling fra Profeten ﷺ.'};
 const EGGGO={camel:['frukt',()=>camelScene()],bird:['roser',()=>birdScene()],dog:['frukt',()=>dogScene()]};
-function eggReveal(then){ const m=eggMiss(); if(!m.length) return then&&then(); const k=m[0];
-  openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()} · ET SISTE ORD</p><h3>Du gikk forbi noe …</h3><div class="card mod">${wiseIcon()}<div style="flex:1"><p style="margin:0;font-style:italic">«Det var gjemt ${m.length>1?'to ting':'noe'} i hagen som ingen fortalte deg om. ${m.map(x=>EGGHINT[x]).join(' ')} Vil du se?»</p></div></div><button class="btn" id="egGo">Vis meg</button><button class="btn ghost" id="egL">Neste gang</button>`);
-  $('egGo').onclick=()=>{ closeSheet(); window._afterEgg=then; setTimeout(()=>{ enterQuad(QUADS.findIndex(q=>q.id===EGGGO[k][0])); renderAll(); setTimeout(EGGGO[k][1],900); },300); };
-  $('egL').onclick=()=>{ closeSheet(); then&&setTimeout(then,400); }; }
+const EGGAT={camel:[88,611,110,86],bird:[326,608,60,50],dog:[70,599,80,56]};
+const EGGNM={camel:['kamelen','henne'],bird:['den lille fuglen','henne'],dog:['hunden','ham']};
+function eggReveal(then,more){ const m=eggMiss(); if(!m.length) return then&&then(); const k=m[0], N=EGGNM[k];
+  openSheet(`<p style="color:var(--gold);letter-spacing:1px;font-size:12px;margin:0">${WNU()} · ET SISTE ORD</p><h3>${more?'Det er én ting til …':'Du gikk forbi noe …'}</h3><div class="card mod">${wiseIcon()}<div style="flex:1"><p style="margin:0;font-style:italic">«${more?'Det er gjemt én ting til i hagen.':'Det var gjemt noe i hagen som ingen fortalte deg om.'} Kom, så går vi dit sammen.»</p></div></div><button class="btn" id="egGo">Ta meg med</button><button class="btn ghost" id="egL">Neste gang</button>`);
+  $('egL').onclick=()=>{ closeSheet(); then&&setTimeout(then,400); };
+  $('egGo').onclick=()=>{ closeSheet(); let fired=false; const go=()=>{ if(fired) return; fired=true; clearInterval(iv); const r=$('egRing'); if(r) r.remove(); };
+    window._afterEgg=()=>{ go(); eggMiss().length?setTimeout(()=>eggReveal(then,true),600):then&&then(); };
+    let iv=0;
+    setTimeout(()=>tourRun([{q:EGGGO[k][0],svg:EGGAT[k],pad:10,round:40,w:1,k:WNU(),t:'Her er det',d:`Se på ${N[0]} der. Det ligger en fortelling fra Profeten ﷺ bak. <b>Trykk tre ganger på ${N[1]}</b>, så ser vi hva som skjer.`,btn:'Jeg prøver'}],()=>{
+      const sv=$('scene'), mk=()=>{ const r=tourRect({svg:EGGAT[k]}); let e=$('egRing'); if(!r){ if(e) e.remove(); return; } if(!e){ e=document.createElement('div'); e.id='egRing'; e.style.cssText='position:fixed;pointer-events:none;z-index:50;border:2px solid #f3d27a;border-radius:40px;box-shadow:0 0 18px 4px rgba(243,210,122,.55);animation:egRp 1.4s ease-in-out infinite'; document.body.appendChild(e); } Object.assign(e.style,{left:(r.x-8)+'px',top:(r.y-8)+'px',width:(r.w+16)+'px',height:(r.h+16)+'px'}); };
+      if(!$('egRpSt')){ const st=document.createElement('style'); st.id='egRpSt'; st.textContent='@keyframes egRp{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}'; document.head.appendChild(st); }
+      mk(); const t0=Date.now(); iv=setInterval(()=>{ if($('egScn')){ const r=$('egRing'); if(r) r.remove(); return; } if(view!=='sec'||curQ!==QUADS.findIndex(q=>q.id===EGGGO[k][0])||Date.now()-t0>60000){ go(); window._afterEgg=null; then&&setTimeout(then,400); return; } mk(); },500);
+    },{walk:R2,wTo:k==='bird'?170:180}),300); }; }
 /* ================= 2.0: ÉN TING OM GANGEN (markører) ================= */
 const BPRI=['Snakk med','Vann knoppen','En rose henger','Lampen hans','Hærfuglen','Noe glimter her','Reparer','Vann fra elven','Gi fiskene mat','Trykk for å høste','Så et frø','Trykk for å samle','Gi mat','Rydd','skadet','Trykk for'];
 const BINFO=['Markedet','Visdommens hus','En ny lærd','Noe i tåka','I skyggen','Manāraen'];
@@ -3495,7 +3503,7 @@ function tourRun(steps,done,opt){ opt=opt||{}; if($('tour')) return; steps=steps
   const unzoom=()=>{ sv.style.transform=''; };
   const show=async()=>{ const st=steps[i];
     if(st.pre){ d.style.visibility='hidden'; unzoom(); await st.pre(); d.style.visibility=''; }
-    if(st.q){ const qi=QUADS.findIndex(x=>x.id===st.q); if(qi>=0&&(view!=='sec'||curQ!==qi)){ unzoom(); $('tCard').classList.remove('on'); if(opt.walk){ d.classList.add('walking'); if(wx>-50) await walk(440,2600); } enterQuad(qi); await new Promise(r=>setTimeout(r,650)); if(opt.walk){ wx=-70; wPlace(); await walk(70,3000); d.classList.remove('walking'); } } else if(opt.walk&&wx<0){ d.classList.add('walking'); await walk(70,2800); d.classList.remove('walking'); } }
+    if(st.q){ const qi=QUADS.findIndex(x=>x.id===st.q); if(qi>=0&&(view!=='sec'||curQ!==qi)){ unzoom(); $('tCard').classList.remove('on'); if(opt.walk){ d.classList.add('walking'); if(wx>-50) await walk(440,2600); } enterQuad(qi); await new Promise(r=>setTimeout(r,650)); if(opt.walk){ wx=-70; wPlace(); await walk(opt.wTo||70,3000); d.classList.remove('walking'); } } else if(opt.walk&&wx<0){ d.classList.add('walking'); await walk(70,2800); d.classList.remove('walking'); } }
     if(st.scroll){ const e=typeof st.el==='function'?st.el():document.querySelector(st.el), sh=$('sheet'); if(e&&sh){ sh.scrollTop+=e.getBoundingClientRect().top-sh.getBoundingClientRect().top-sh.clientHeight*.45; } }
     d.classList.toggle('full',!!st.full); d.classList.toggle('tnote',st.el==='#noteBtn'); let r; if(st.center||st.full) r={x:innerWidth/2,y:innerHeight*.42,w:0,h:0}; else { const oT=sv.style.transform, oTr=sv.style.transition; sv.style.transition='none'; sv.style.transform=''; r=tourRect(st); sv.style.transform=oT; void sv.offsetWidth; sv.style.transition=oTr; } if(!r){ i++; if(i<steps.length) return show(); return end(); }
     let s=1; if(st.zoom){ s=st.zoom; const vr=$('vSec').getBoundingClientRect(), cx=r.x+r.w/2, cy=r.y+r.h/2; sv.style.willChange='transform'; sv.style.transition='transform .9s cubic-bezier(.3,.7,.2,1)'; sv.style.transformOrigin=`${cx-vr.left}px ${cy-vr.top}px`; sv.style.transform=`scale(${s})`; r={x:cx-r.w*s/2,y:cy-r.h*s/2,w:r.w*s,h:r.h*s}; } else unzoom();
