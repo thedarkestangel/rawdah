@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "haroon", "who": "Haroon", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · c61f9df"};(function(){var k="rawdah_resetv_haroon",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_haroon","jabal_haroon_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_haroon_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "haroon", "who": "Haroon", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · 47abd56"};(function(){var k="rawdah_resetv_haroon",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_haroon","jabal_haroon_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_haroon_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3109,8 +3109,11 @@ const EGGON=()=>!!(window.JABAL&&(JABAL.skip||JABAL.egg));
 const NOXE=()=>!!(window.JABAL&&JABAL.skip);
 let _ctN=0,_ctT=0;
 function camelTap(){ return hzTap('suq'); }
-function camelTap2(){ if(!EGGON()||NOXE()||S.active) return; const t=Date.now(); if(t-_ctT>2500) _ctN=0; _ctT=t; _ctN++; haptic(8);
-  if(_ctN<3){ snd.chime([196+_ctN*20],.05); return; } _ctN=0; if(S.egg) return toast('Kamelen hviler nå trygt på beitet.',2400); camelScene(); }
+function eggPing(ev,txt){ const g=ev&&ev.currentTarget; if(g&&g.animate) g.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:320}); if(!ev||ev.clientX==null) return;
+  const b=document.createElement('div'); b.textContent=txt; b.style.cssText=`position:fixed;left:${ev.clientX}px;top:${ev.clientY-64}px;transform:translateX(-50%);background:rgba(20,16,40,.92);color:#f3e6c4;border:1px solid rgba(231,194,107,.5);border-radius:12px;padding:5px 10px;font-size:14px;z-index:9000;pointer-events:none;white-space:nowrap`;
+  document.body.appendChild(b); b.animate([{opacity:0,marginTop:'6px'},{opacity:1,marginTop:'0px',offset:.15},{opacity:1,offset:.75},{opacity:0,marginTop:'-14px'}],{duration:1700}).onfinish=()=>b.remove(); }
+function camelTap2(ev){ if(!EGGON()||NOXE()||S.active) return; const t=Date.now(); if(t-_ctT>4000) _ctN=0; _ctT=t; _ctN++; haptic(8);
+  if(_ctN<3){ snd.chime([196+_ctN*20],.05); eggPing(ev,_ctN===1?'🐪 Hm?':'🐪 Hun reiser seg …'); return; } _ctN=0; if(S.egg) return toast('Kamelen hviler nå trygt på beitet.',2400); camelScene(); }
 function camelScene(){ if($('egScn')) return; closeSheet(); const d=document.createElement('div'); d.id='egScn';
   d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><g id="egC" transform="translate(420 640) scale(4)">${camel(0,0,1,'#b08050')}</g><g id="egT"></g></svg><div class="bsCap" id="egCap"></div><div class="bsBtns" id="egBtns"></div>`;
   document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
@@ -3169,11 +3172,11 @@ function hmBird(sc,col){ return `<g transform="scale(${sc})"><path d="M-9 -2 Q-1
 function hmLayer(q){ if(!EGGON()||NOXE()||q!=='roser'||S.active) return '';
   if(S.egg2) return `<g transform="translate(326 612)" onclick="event.stopPropagation();toast('Fuglen og de to ungene hennes. De har det godt her.',2400)" style="cursor:pointer"><ellipse rx="17" ry="6" fill="#6a4a2a"/><path d="M-17 -2 Q0 8 17 -2" stroke="#8a6a3a" stroke-width="3" fill="none"/><g transform="translate(-6 -6)">${hmBird(.55,'#a07a5a')}</g><g transform="translate(6 -6)">${hmBird(.55,'#a07a5a')}</g><g transform="translate(2 -20)">${hmBird(.9)}</g><rect x="-24" y="-34" width="48" height="44" fill="transparent"/></g>`;
   if(S.vs<2) return '';
-  return `<g transform="translate(326 616)" onclick="event.stopPropagation();birdTap()" style="cursor:pointer"><g class="hmhop">${hmBird(1)}</g><rect x="-26" y="-30" width="52" height="44" fill="transparent"/></g>`; }
+  return `<g transform="translate(326 616)" onclick="event.stopPropagation();birdTap(event)" style="cursor:pointer"><g class="hmhop">${hmBird(1)}</g><rect x="-26" y="-30" width="52" height="44" fill="transparent"/></g>`; }
 (function(){ const st=document.createElement('style'); st.textContent='@keyframes hmHop{0%,60%,100%{transform:translate(0,0)}70%{transform:translate(-3px,-6px)}80%{transform:translate(2px,0)}88%{transform:translate(4px,-4px)}}@keyframes hmFl{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}.hmhop{animation:hmHop 2.4s infinite}.hmhop .hmw{transform-origin:0 -9px;animation:hmFl .35s infinite}'; document.head.appendChild(st); })();
 let _btN=0,_btT=0;
-function birdTap(){ if(S.active||S.egg2) return; const t=Date.now(); if(t-_btT>2500) _btN=0; _btT=t; _btN++; haptic(8);
-  if(_btN<3){ snd.chime([880+_btN*90],.04); return; } _btN=0; birdScene(); }
+function birdTap(ev){ if(S.active||S.egg2) return; const t=Date.now(); if(t-_btT>4000) _btN=0; _btT=t; _btN++; haptic(8);
+  if(_btN<3){ snd.chime([880+_btN*90],.04); eggPing(ev,_btN===1?'🐦 Pip?':'🐦 Hun flakser mot deg …'); return; } _btN=0; birdScene(); }
 function birdScene(){ if($('egScn')||S.egg2) return; closeSheet(); const d=document.createElement('div'); d.id='egScn';
   d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><g transform="translate(110 640)"><path d="M-60 0 Q-40 -60 0 -70 Q40 -60 60 0Z" fill="#2c4a2e"/><circle cx="-24" cy="-40" r="6" fill="#d9475e"/><circle cx="20" cy="-30" r="6" fill="#d9475e"/></g><g id="egN" transform="translate(290 600)" opacity="0"><ellipse rx="34" ry="11" fill="#6a4a2a"/><path d="M-34 -4 Q0 16 34 -4" stroke="#8a6a3a" stroke-width="5" fill="none"/></g><g id="egK1" transform="translate(96 640)" opacity="0">${hmBird(1.3,'#a07a5a')}</g><g id="egK2" transform="translate(128 646)" opacity="0">${hmBird(1.3,'#a07a5a')}</g><g id="egB" transform="translate(300 380)"><g class="hmhop">${hmBird(3)}</g></g></svg><div class="bsCap" id="egCap"></div><div class="bsBtns" id="egBtns"></div>`;
   document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
@@ -3197,15 +3200,15 @@ function hdDog(sc,st){ const c='#b58a5a',d='#8a643c'; return `<g transform="scal
   ?`<path d="M-22 0 Q-24 -12 -8 -13 L12 -12 Q20 -12 20 -4 L20 0Z" fill="${c}"/><path d="M14 -10 Q16 -22 26 -20 Q34 -18 34 -10 Q34 -4 26 -4 L16 -4Z" fill="${c}"/><path d="M22 -20 q-4 -6 -8 -2 q2 6 6 6Z" fill="${d}"/><path d="M-22 -6 q-10 -4 -12 2" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M4 0 h16 M-18 0 h14" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`
   :`<path d="M-20 -8 Q-22 -20 -6 -21 L12 -20 Q20 -19 20 -10 L18 -4 Q0 -2 -18 -4Z" fill="${c}"/><path d="M-16 -5 v14 M-9 -4 v13 M10 -5 v14 M16 -6 v13" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M14 -18 Q16 -30 26 -28 Q35 -26 35 -18 Q35 -11 27 -11 L17 -12Z" fill="${c}"/><path d="M22 -28 q-4 -7 -8 -2 q2 7 6 7Z" fill="${d}"/><g class="hdT"><path d="M-20 -14 q-10 -8 -13 -2" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`+(st==='thirst'?`<path class="hdTg" d="M31 -12 q2 7 -2 8 q-3 -1 -1 -8Z" fill="#d9707a"/>`:''))+`</g>`; }
 function camLayer(q){ if(!EGGON()||NOXE()||q!=='frukt'||S.active||S.egg) return '';
-  return `<g class="hzcam" onclick="event.stopPropagation();camelTap2()" style="cursor:pointer">${camel(80,640,2.2,'#b08050')}<rect x="36" y="572" width="104" height="78" fill="transparent"/></g>`; }
+  return `<g class="hzcam" onclick="event.stopPropagation();camelTap2(event)" style="cursor:pointer">${camel(80,640,2.2,'#b08050')}<rect x="36" y="572" width="104" height="78" fill="transparent"/></g>`; }
 function dogLayer(q){ if(!NOXE()||q!=='frukt'||S.active) return '';
   if(S.egg3) return `<g transform="translate(64 606)" onclick="event.stopPropagation();toast('Hunden fra elvebredden. Han har det godt her.',2400)" style="cursor:pointer">${hdDog(1,'lie')}<rect x="-30" y="-26" width="70" height="34" fill="transparent"/></g>`;
   if(S.vs<2) return '';
-  return `<g transform="translate(64 610)" onclick="event.stopPropagation();dogTap()" style="cursor:pointer"><g class="hdPant">${hdDog(1,'thirst')}</g><rect x="-30" y="-36" width="72" height="50" fill="transparent"/></g>`; }
+  return `<g transform="translate(64 610)" onclick="event.stopPropagation();dogTap(event)" style="cursor:pointer"><g class="hdPant">${hdDog(1,'thirst')}</g><rect x="-30" y="-36" width="72" height="50" fill="transparent"/></g>`; }
 (function(){ const st=document.createElement('style'); st.textContent='@keyframes hdPant{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}@keyframes hdWag{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}.hdPant{animation:hdPant .5s infinite}.hdWag .hdT{transform-origin:-20px -14px;animation:hdWag .25s infinite}'; document.head.appendChild(st); })();
 let _dgN=0,_dgT=0;
-function dogTap(){ if(S.active||S.egg3) return; const t=Date.now(); if(t-_dgT>2500) _dgN=0; _dgT=t; _dgN++; haptic(8);
-  if(_dgN<3){ snd.chime([330+_dgN*40],.04); return; } _dgN=0; dogScene(); }
+function dogTap(ev){ if(S.active||S.egg3) return; const t=Date.now(); if(t-_dgT>4000) _dgN=0; _dgT=t; _dgN++; haptic(8);
+  if(_dgN<3){ snd.chime([330+_dgN*40],.04); eggPing(ev,_dgN===1?'🐕 …':'🐕 Han løfter hodet …'); return; } _dgN=0; dogScene(); }
 function dogScene(){ if($('egScn')||S.egg3) return; closeSheet(); const d=document.createElement('div'); d.id='egScn';
   d.innerHTML=`<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice"><path d="M0 700 Q120 670 230 690 T390 680 V760 H0Z" fill="#2f4a9a" opacity=".55"/><g transform="translate(300 640)"><ellipse rx="44" ry="14" fill="#5a4a3a"/><ellipse rx="34" ry="9" fill="#14203a"/><path d="M-44 0 v-26 M44 0 v-26 M-50 -26 h100" stroke="#6a5a48" stroke-width="6" stroke-linecap="round"/></g><g id="egW" opacity="0"><ellipse rx="9" ry="12" fill="#7a5638"/><ellipse cy="-9" rx="7" ry="3" fill="#9fd0ff"/></g><g id="egD" transform="translate(120 650)"><g class="hdPant">${hdDog(2.6,'thirst')}</g></g></svg><div class="bsCap" id="egCap"></div><div class="bsBtns" id="egBtns"></div>`;
   document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
