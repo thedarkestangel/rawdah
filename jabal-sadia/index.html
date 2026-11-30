@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "sadia", "who": "Sadia", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 29.11.2026 · 0168fd5"};(function(){var k="rawdah_resetv_sadia",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_sadia","jabal_sadia_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_sadia_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "sadia", "who": "Sadia", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · c8cfd9c"};(function(){var k="rawdah_resetv_sadia",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_sadia","jabal_sadia_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_sadia_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -507,6 +507,7 @@ body:has(#rumiScn) #items .wise{opacity:0}
 :is(body:has(#fnScn),body:has(#egScn),body:has(#ibScn),body:has(#suqScn)) :is(#taskPill,#bellBtn,#noteBtn,#kahwaBtn,#jabalBtn,#hikmaPill){display:none!important}
 body:has(#sheet.on) #noteBtn,body:has(#tour) #noteBtn{display:none!important}
 body:has(#tWalk) #items .keeper{display:none}
+.pcHl{box-shadow:0 0 0 3px #e7c26b,0 0 18px rgba(231,194,107,.55)!important;animation:pcHl 1.4s ease-in-out infinite}@keyframes pcHl{50%{box-shadow:0 0 0 3px rgba(231,194,107,.35),0 0 4px rgba(231,194,107,.2)}}body:has(#pcCoachBox) #noteBtn{display:none!important}
 @media (prefers-reduced-motion: reduce){.tw,.lantern,.shimmer,.sway,.hop,.graze,.wag,.cape,.walk,.walk .fl,.bb,.flm,.rain,.bfly,.bfly .wing,.bw,.fj,.fsplash,.swhale,.sbee,.lbirds,.lboat,.crest,.dove,.fan,.aur,.shoot,.hzlamp,.hzflag,.hzsmk circle,.hzcam,.hzarm,.hzfog ellipse,.ecirc,.manglint,.storm i,.dust i,.hmhop,.hmhop .hmw,.slamp,.stail,.sflame,.pst,.itw{animation:none!important}}
 .tapglow{position:fixed;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,230,166,.9);pointer-events:none;z-index:999;animation:tapg .38s ease-out forwards}@keyframes tapg{from{transform:scale(.4);opacity:1}to{transform:scale(1.25);opacity:0}}
 #lanterns.adhlit .lantern .lg{filter:drop-shadow(0 0 6px #ffd27a) brightness(1.25)}
@@ -2245,7 +2246,25 @@ function openPostcard(i,isNew,opened){ if(isNew&&!opened) return openEnvelope(i)
   <button class="btn" id="pcHz">Sett i horisonten</button><button class="btn ghost" id="pcBook">Til reiseboken</button>`);
   $('pcHz').onclick=()=>{ S.horizon=m.id; save(); closeSheet(); renderAll(); toast(`${m.name} står nå i horisonten`); };
   $('sheet').querySelectorAll('[data-hkgo]').forEach(b=>b.onclick=()=>openScholar(+b.dataset.hkgo));
-  $('pcBook').onclick=()=>openRihla(); eggToggleWire(()=>openPostcard(i,false,true)); if($('pcCap')) $('pcCap').onclick=()=>{ S.cap=!S.cap; save(); renderAll(); openPostcard(i,false); toast(S.cap?(isF()?'Gjeterinnen har fått Jinnah-lua':'Gjeteren har fått Jinnah-lua'):'Lua er tatt av'); }; snd.chime([523,784,1047],.08); }
+  $('pcBook').onclick=()=>openRihla(); eggToggleWire(()=>openPostcard(i,false,true)); if($('pcCap')) $('pcCap').onclick=()=>{ S.cap=!S.cap; save(); renderAll(); openPostcard(i,false); toast(S.cap?(isF()?'Gjeterinnen har fått Jinnah-lua':'Gjeteren har fått Jinnah-lua'):'Lua er tatt av'); }; snd.chime([523,784,1047],.08);
+  if(R2&&!window._pcCoach&&((isNew&&!S.pcTour)||(m.id==='mazar'&&!S.pcCapTour))) setTimeout(()=>pcCoach(m),1600); }
+function pcCoach(m){ if(window._pcCoach||!$('sheet').classList.contains('on')) return; window._pcCoach=1;
+  const full=!S.pcTour, W=WN(), steps=[];
+  if(full) steps.push({el:()=>[...$('sheet').querySelectorAll('h4')].find(h=>/Fra stedet/.test(h.textContent)),t:`Her møter du mennesker fra stedet. Noen av dem kommer på besøk i Visdommens hus etter hvert.`});
+  if(full&&$('sheet').querySelector('[data-eggt]')) steps.push({el:()=>{ const b=$('sheet').querySelector('[data-eggt]'); return b&&b.closest('.card'); },t:'Noen brev har med seg en liten gave fra reisen. Den kan du bruke i hagen.'});
+  if(m.id==='mazar') steps.push({el:()=>$('pcCap'),t:`Se her! Fra Karachi fikk du Jinnah-lua. Trykk på knappen for å prøve den. Du kan ta den av igjen når du vil.`,cap:1});
+  steps.push({el:()=>$('pcHz'),t:`Vil du se ${m.name} fra hagen din? Trykk «Sett i horisonten», så står den der bak hagene.`});
+  if(full) steps.push({el:()=>$('pcBook'),t:'Alle brevene samles i reiseboken. Der kan du lese dem igjen når du vil.'});
+  let k=0; const box=document.createElement('div'); box.id='pcCoachBox'; box.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#1c1840;border:1.5px solid var(--gold);border-radius:16px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:10px;align-items:flex-start';
+  document.body.appendChild(box); const sh=$('sheet'), pb0=sh.style.paddingBottom; sh.style.paddingBottom='240px';
+  const end=()=>{ clearInterval(watch); sh.style.paddingBottom=pb0; document.querySelectorAll('.pcHl').forEach(e=>e.classList.remove('pcHl')); box.remove(); window._pcCoach=0; S.pcTour=1; if(m.id==='mazar') S.pcCapTour=1; save(); };
+  const watch=setInterval(()=>{ if(!$('sheet').classList.contains('on')) end(); },400);
+  const show=()=>{ document.querySelectorAll('.pcHl').forEach(e=>e.classList.remove('pcHl')); const st=steps[k]; if(!st) return end(); const el=st.el(); if(!el){ k++; return show(); }
+    el.classList.add('pcHl'); el.scrollIntoView({behavior:fxOff()?'auto':'smooth',block:'center'});
+    box.innerHTML=`<div style="flex:none">${wiseIcon()}</div><div style="flex:1"><p style="margin:0;font-size:14.5px;line-height:1.5">${esc(st.t)}</p><p style="margin:4px 0 8px;font-size:12px;color:var(--muted)">– ${esc(W)} · ${k+1} / ${steps.length}</p><div style="display:flex;gap:8px">${st.cap?`<button class="btn" id="pcCo1" style="margin:0;flex:1">Prøv lua</button><button class="btn ghost" id="pcCo2" style="margin:0;flex:1">Senere</button>`:`<button class="btn" id="pcCo2" style="margin:0;flex:1">${k===steps.length-1?'Ferdig':'Neste'}</button>`}</div></div>`;
+    $('pcCo2').onclick=()=>{ k++; show(); };
+    if($('pcCo1')) $('pcCo1').onclick=()=>{ if(!S.cap){ S.cap=1; save(); renderAll(); const c=$('pcCap'); if(c) c.textContent='Ta av lua'; toast(isF()?'Gjeterinnen har fått Jinnah-lua':'Gjeteren har fått Jinnah-lua'); } setTimeout(()=>{ k++; show(); },700); }; };
+  show(); }
 const LANDS=[
  [[-17,21],[-16,28],[-10,30],[-6,36],[10,37],[11,33],[20,31],[32,31],[34,28],[37,22],[39,15],[43,12],[51,11],[48,5],[41,-2],[40,-11],[35,-24],[32,-29],[27,-34],[20,-35],[18,-32],[14,-22],[12,-12],[13,-5],[9,4],[5,5],[-4,5],[-8,4],[-13,8],[-17,13]],
  [[-9,37],[-6,36],[-2,37],[0,39],[3,42],[8,44],[12,44],[16,41],[18,40],[20,40],[23,38],[26,40],[29,41],[28,46],[-2,46],[-9,43]],
@@ -4936,7 +4955,7 @@ if(R2&&S.rSeen==null){ S.rSeen=S.rihla||0; save(); }
 if(R2) setInterval(()=>{ if(!window.__ldPend&&S.introSeen&&S.tour0&&!S.active&&S.dayDone===dayStr()&&rihlaEarned()>(S.rihla||0)) checkRihla(); },5000);
 fetchSurahList().then(l=>{ surahMeta=surahMeta||l; if(!R2&&(S.rihla||0)>0&&!S.rihlaIntro&&S.introSeen){ S.rihlaIntro=1; save(); setTimeout(()=>{ if(!$('sheet').classList.contains('on')) openRihlaIntro(latestMon()); else S.rihlaIntro=0; },1500); } const before=S.rihla||0; if(rihlaEarned()>before&&S.introSeen) checkRihla(); }).catch(()=>{});
 if(!KAHWA&&!JABAL&&'serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__rawdah={taskHit,dayCheck,haptic,suqScene,wordStep,CATS,setV:v=>{verses=v},openLearn,openWell,wellNudge,openHikma,openScholar,hikmaTick,HIKMA,showAway,dailyCheck,signTap,SIGNS,openNur,openGuide,showTitle,EGGS,eggTap,enoughToday,backupNudge,shortHTML,travTalk,lifeLayer,spin,openRihlaIntro,rihlaNext,openRihla,openPostcard,MONS,checkRihla,playChapter,openAlbum,weekly,snd,openShop,openBook,openBackup,receiveRose,giftRose,b64e,special,S,save,renderAll,enterQuad,toOverview,dayStr,addDays,openWord,openHifz,openMeg,get Q(){return Q;},get sess(){return sess;}};
+window.__rawdah={openPostcard,MONS,taskHit,dayCheck,haptic,suqScene,wordStep,CATS,setV:v=>{verses=v},openLearn,openWell,wellNudge,openHikma,openScholar,hikmaTick,HIKMA,showAway,dailyCheck,signTap,SIGNS,openNur,openGuide,showTitle,EGGS,eggTap,enoughToday,backupNudge,shortHTML,travTalk,lifeLayer,spin,openRihlaIntro,rihlaNext,openRihla,openPostcard,MONS,checkRihla,playChapter,openAlbum,weekly,snd,openShop,openBook,openBackup,receiveRose,giftRose,b64e,special,S,save,renderAll,enterQuad,toOverview,dayStr,addDays,openWord,openHifz,openMeg,get Q(){return Q;},get sess(){return sess;}};
 }
 </script>
 </body>
