@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<script>window.JABAL={"name": "luqman", "who": "Luqman", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · b52279c"};(function(){var k="rawdah_resetv_luqman",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_luqman","jabal_luqman_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_luqman_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
+<script>window.JABAL={"name": "luqman", "who": "Luqman", "form": "https://docs.google.com/forms/d/e/1FAIpQLSfhQfSX3VhlaC9TOgYXpMutZIooLstS9pAyjfBrbaF47s3lwQ/viewform", "notes": true, "noteLock": true, "sch": 2, "egg": true, "resetv": 2, "build": "bygg 30.11.2026 · 2381347"};(function(){var k="rawdah_resetv_luqman",v="2";if(localStorage.getItem(k)!==v){["rawdah_jabal_luqman","jabal_luqman_off"].forEach(function(x){localStorage.removeItem(x);});localStorage.setItem(k,v);}})();(function(){var o=+(localStorage.getItem("jabal_luqman_off")||0);if(!o)return;var D=Date,sh=o*864e5;class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+sh);}static now(){return D.now()+sh;}}window.Date=F;})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2354,7 +2354,7 @@ function makeTasksR2(){ const L=[{id:'vers',text:'Les og bygg dagens vers',goal:
   droopPick(); if(S.droop&&S.droop.i>=0) P.push({id:'rose',text:'Få en rose til å rette seg opp',goal:1});
   if(restored('frukt')&&S.fruit.some(t=>t.st>=3&&t.h==='ok')) P.push({id:'host',text:'Høst et modent tre',goal:1});
   if(restored('frukt')&&S.seeds>0&&S.fruit.length<12) P.push({id:'seed',text:'Så et frø i Frukthagen',goal:1});
-  if(SUQX()&&unl('basar')&&jt().d0end){ const M=suqMission(); if(M&&!M.done) P.push({id:'suqo',text:'Dagens oppdrag i suqen: '+M.short,goal:1}); }
+  if(SUQX()&&unl('basar')&&jt().d0end){ const M=suqMission(); if(M&&!M.done) P.push({id:'suqo',text:'Dagens oppdrag i suqen: '+M.short,goal:1}); else if(!M&&goodsVal()>0&&(S.suq2||{}).gave!==dayStr()) P.push({id:'suqo',text:'Gi sadaqa til den som venter ved porten i suqen',goal:1}); }
   if(!P.length) P.push({id:'vis',text:'Trykk på vismannen og hør hva han sier',goal:1},{id:'lytt',text:'Hør dagens vers en gang til',goal:1});
   const prio=['dyr','suqo','rose','host','seed','rydd','ord','vis','lytt']; P.sort((a,b)=>prio.indexOf(a.id)-prio.indexOf(b.id));
   let PP=P.filter(x=>x.id!==S.lastExtra); if(!PP.length) PP=P; const pick=PP[Math.floor(Math.random()*PP.length)]; S.lastExtra=pick.id; L.push(pick); return L.map(x=>Object.assign({},x,{prog:0})); }
@@ -3004,8 +3004,8 @@ function suqScene(first){ if($('suqScn')) return; window._sqOpen=0; const i=firs
    <path d="M30 300 H130 M260 300 H360" stroke="#5a3a1e" stroke-width="6"/>${jars}
    ${[[70,190],[195,184],[320,190]].map(([x,y],k)=>`<g class="slamp" style="animation-delay:${k*.6}s"><path d="M${x} 170 V${y}" stroke="#3a2414"/><circle cx="${x}" cy="${y+12}" r="26" fill="url(#sqL)"/><path d="M${x-6} ${y} h12 l3 6 v10 l-3 6 h-12 l-3 -6 v-10Z" fill="#2a1a0e" stroke="#d9b25f"/><path d="M${x-3} ${y+5} h6 v10 h-6Z" fill="#ffcf7a"/></g>`).join('')}
    <g class="sman"><path d="M160 380 Q152 300 172 268 Q195 256 218 268 Q238 300 230 380Z" fill="#2f5a7a" stroke="#1a1030" stroke-width="2"/><path d="M186 268 L195 300 L204 268" fill="#efe4cc"/>
-    <ellipse cx="195" cy="240" rx="17" ry="19" fill="#c58c5c" stroke="#1a1030" stroke-width="2"/><path d="M181 250 Q195 270 209 250 Q203 262 195 263 Q187 262 181 250Z" fill="#3a2a20"/>
-    <ellipse cx="195" cy="224" rx="21" ry="12" fill="#efe4cc" stroke="#1a1030" stroke-width="2"/><path d="M178 226 Q195 214 212 222" stroke="#cdbf9e" stroke-width="1.4" fill="none"/>
+    ${SUQX()&&FEMW()?`<path d="M171 238 Q171 212 195 212 Q219 212 219 238 L228 290 Q195 302 162 290Z" fill="#3e4f6e" stroke="#1a1030" stroke-width="2"/><ellipse cx="195" cy="242" rx="13" ry="15" fill="#a8744c" stroke="#1a1030" stroke-width="1.5"/>`:`<ellipse cx="195" cy="240" rx="17" ry="19" fill="#c58c5c" stroke="#1a1030" stroke-width="2"/><path d="M181 250 Q195 270 209 250 Q203 262 195 263 Q187 262 181 250Z" fill="#3a2a20"/>
+    <ellipse cx="195" cy="224" rx="21" ry="12" fill="#efe4cc" stroke="#1a1030" stroke-width="2"/><path d="M178 226 Q195 214 212 222" stroke="#cdbf9e" stroke-width="1.4" fill="none"/>`}
     <g class="sbook"><path d="M172 318 L195 326 L218 318 L218 300 L195 308 L172 300Z" fill="#2f6a3a" stroke="#1a1030" stroke-width="1.6"/><path d="M174 302 L195 310 L216 302" stroke="#efe4cc" stroke-width="3" fill="none"/><path d="M195 308 V326" stroke="#1a1030"/></g>
     <path d="M168 300 Q160 312 172 318 M222 300 Q230 312 218 318" stroke="#2f5a7a" stroke-width="9" fill="none" stroke-linecap="round"/></g>
    <rect x="20" y="380" width="350" height="70" rx="4" fill="#7a5230" stroke="#1a1030" stroke-width="2"/><path d="M20 398 H370" stroke="#5a3a1e" stroke-width="2"/>
@@ -3013,9 +3013,9 @@ function suqScene(first){ if($('suqScn')) return; window._sqOpen=0; const i=firs
    <g class="scat" style="cursor:pointer"><path d="M60 452 Q56 430 70 424 L72 414 L78 422 L84 414 L86 426 Q98 432 94 452Z" fill="#d9a46a" stroke="#1a1030" stroke-width="1.6"/><path d="M94 448 Q112 446 110 430" stroke="#d9a46a" stroke-width="5" fill="none" stroke-linecap="round" class="stail"/><rect x="50" y="408" width="66" height="50" fill="transparent"/></g>
    ${[[120,410,'#e9dcc0'],[150,414,'#efe4cc'],[180,410,'#d9a441']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="8" fill="${c}" stroke="#1a1030" stroke-width="1.2"/>`).join('')}
   </svg>
-  <div class="sqcap"><div class="sqwho">KJØPMANNEN</div><div id="sqTx"></div>
+  <div class="sqcap"><div class="sqwho">${SUQX()?(FEMW()?'AL-SHIFĀʾ · MARKEDET':'ʿURWA AL-BĀRIQĪ · MARKEDET'):'KJØPMANNEN'}</div>${SUQX()&&!S.suqWho?`<div style="font-size:12.5px;color:var(--muted);margin:-2px 0 6px;line-height:1.45">${FEMW()?'Al-Shifāʾ bint ʿAbdillāh var en av de første som utvandret til Medina, og huset hennes lå mellom moskeen og markedet. Hun var kjent for å kunne lese og skrive. Det fortelles at ʿUmar ga henne ansvar på markedet, men den kilden er svak.':'ʿUrwa al-Bāriqī fikk én dinar av Profeten ﷺ for å kjøpe en sau. Han kjøpte to, solgte den ene for én dinar og kom tilbake med både sauen og dinaren. Profeten ﷺ ba om velsignelse i handelen hans (Bukhārī 3642).'}</div>`:''}<div id="sqTx"></div>
    <div class="sqbtns"><button class="btn" id="sqTrade">Bytt varer</button><div style="display:flex;gap:8px"><button class="btn ghost" id="sqGive" style="flex:1">Gi bort</button>${L.ref?`<button class="btn ghost" id="sqPlay" style="flex:1">Hør verset</button>`:''}</div><div id="sqX" style="display:flex;flex-direction:column;gap:6px"></div><button class="btn ghost" id="sqBye">Gå videre</button></div></div>`;
-  document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));
+  document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on')); if(SUQX()&&!S.suqWho){ S.suqWho=1; save(); }
   const tx=$('sqTx'), F=isF()?'søster':'bror';
   const say=(h)=>{ tx.style.opacity=0; setTimeout(()=>{ tx.innerHTML=h; tx.style.opacity=1; },220); };
   const verse=()=>say(`${L.ar?`<div class="sqar">${L.ar}</div>`:''}<div class="sqno">«${esc(L.no)}»</div><div class="sqref">${esc(L.k)}</div><div class="sqsay">${esc(L.say)}</div>`);
@@ -3047,22 +3047,25 @@ function suqMission(){ const t=dayStr(); S.suq2=S.suq2||{}; const Q=S.suq2;
   if(Q.ord&&Q.ord.made!==t) return {kind:'lever',lab:`📜 Lever bestillingen til ${Q.ord.w}`,short:`lever ${Q.ord.n} ${GOODS[Q.ord.k].name.toLowerCase()} til ${Q.ord.w}`};
   if(new Date().getDay()===5) return {kind:'fri',lab:'🕌 Fredagsboden',short:'se fredagsboden'};
   const tr=(typeof todaysTravellers==='function'?todaysTravellers():[]).filter(i=>!(Q.trv||{})[MONS[i].id]);
-  const pool=[]; if(goodsVal()>0) pool.push({kind:'gi',lab:`🤲 ${N.w} ved porten trenger hjelp`,short:`gi noe til ${N.w} ved porten`,N});
+  const pool=[];
   if(tr.length&&goodsVal()>=8) pool.push({kind:'trv',lab:`🧳 En reisende fra ${MONS[tr[0]].city} har en bod`,short:`besøk den reisende fra ${MONS[tr[0]].city}`,i:tr[0]});
-  if(restored('beite')&&!Q.ord) pool.push({kind:'best',lab:'📜 En kunde har en bestilling',short:'hør hva kunden trenger'});
+  if(restored('beite')&&!Q.ord&&di%2===0) pool.push({kind:'best',lab:'📜 En kunde har en bestilling',short:'hør hva kunden trenger'});
   return pool.length?pool[di%pool.length]:null; }
 function suqExtras(say,close){ const box=$('sqX'); if(!box) return; const t=dayStr(); S.suq2=S.suq2||{}; const Q=S.suq2;
   const M=suqMission(); if(Q.lost){ const o=Q.lost; Q.lost=null; save(); say(`<div class="sqsay">Forresten: ${esc(o.w)} fikk tak i ${GOODS[o.k].name.toLowerCase()} et annet sted. Ingen fare, det kommer flere kunder.</div>`); }
-  const fin=()=>{ Q.mDone=t; Q.mKind=M.kind; save(); taskHit('suqo'); };
-  if(!M){ box.innerHTML=''; return; }
-  if(M.done){ box.innerHTML='<button class="btn ghost" disabled style="opacity:.55">✓ Dagens oppdrag er gjort · nytt i morgen</button>'; return; }
+  const fin=()=>{ Q.mDone=t; Q.mKind=M?M.kind:'gi'; save(); taskHit('suqo'); };
+  const bye=$('sqBye'); if(bye) bye.textContent=(M&&!M.done)?'Ikke i dag':'Gå videre';
+  const di=(dayDiff('2026-01-01',t)%997+997)%997, N0=NEEDY[di%NEEDY.length];
+  if(!M){ box.innerHTML=Q.gave===t?'<button class="btn ghost" disabled style="opacity:.55">✓ Sadaqa gitt i dag</button>':`<button class="btn ghost" id="sqSad" style="text-align:left"><span style="display:block;font-size:11px;letter-spacing:1px;color:var(--gold)">SADAQA</span>🤲 ${esc(N0.w)} venter ved porten</button>`; if($('sqSad')) $('sqSad').onclick=()=>needy(N0); }
+  else if(M.done){ box.innerHTML='<button class="btn ghost" disabled style="opacity:.55">✓ Dagens oppdrag er gjort · nytt i morgen</button>'; }
+  else {
   box.innerHTML=`<button class="btn ghost" id="sqM" style="border-color:rgba(231,194,107,.8);text-align:left"><span style="display:block;font-size:11px;letter-spacing:1px;color:var(--gold)">DAGENS OPPDRAG</span>${esc(M.lab)}</button>`;
-  $('sqM').onclick=()=>({gi:()=>needy(M.N),trv:()=>trav(M.i),fri,best:offer,lever:deliver})[M.kind]();
+  $('sqM').onclick=()=>({gi:()=>needy(M.N),trv:()=>trav(M.i),fri,best:offer,lever:deliver})[M.kind](); }
   const re=()=>setTimeout(()=>suqExtras(say,close),60);
   function needy(N){ const has=Object.keys(GOODS).filter(k=>S.goods[k]>0), k=S.goods[N.k]>0?N.k:has[0];
     say(`<div style="display:flex;gap:10px;align-items:flex-start">${miniFig(N.c,/Umm|Ḥalīma/.test(N.w))}<div class="sqsay" style="flex:1"><b>${esc(N.w)}</b>, ${esc(N.d)}: «${esc(N.l)}»</div></div>`);
     box.innerHTML=k?`<button class="btn" id="ndG">Gi 1 ${esc(GOODS[k].name.toLowerCase())}</button><button class="btn ghost" id="ndN">Ikke i dag</button>`:`<p class="sqsay" style="margin:0">Du har ingenting å gi akkurat nå. Kom tilbake når dyrene har gitt noe.</p><button class="btn ghost" id="ndN">Tilbake</button>`;
-    if($('ndG')) $('ndG').onclick=()=>{ S.goods[k]--; S.given=(S.given||0)+1; Q.gave=t; fin(); (S.diary=S.diary||[]).push({t:'sadaqa',d:t,x:`Ga ${GOODS[k].name.toLowerCase()} til ${N.w} i suqen`}); logEvent(`Ga ${GOODS[k].name.toLowerCase()} til ${N.w} i suqen.`); save(); haptic([10,30,10]); snd.chime([523,659,784],.05);
+    if($('ndG')) $('ndG').onclick=()=>{ S.goods[k]--; S.given=(S.given||0)+1; Q.gave=t; save(); taskHit('suqo'); (S.diary=S.diary||[]).push({t:'sadaqa',d:t,x:`Ga ${GOODS[k].name.toLowerCase()} til ${N.w} i suqen`}); logEvent(`Ga ${GOODS[k].name.toLowerCase()} til ${N.w} i suqen.`); save(); haptic([10,30,10]); snd.chime([523,659,784],.05);
       say(`<div class="sqsay">${esc(N.w)} løfter hendene: «Må Allah velsigne deg og gi deg mer igjen.»</div><div class="sqno">«Sadaqa minsker ikke formuen.»</div><div class="sqref">Muslim 2588</div>`); re(); };
     $('ndN').onclick=()=>{ say('<div class="sqsay">Neste gang, in shā\' Allāh.</div>'); re(); }; }
   function trav(i){ const m=MONS[i], g=TGOOD[m.country]||`noe fra ${m.city}`, pr=8;
